@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Turnaround">
+<title>Turnaround Tracker · BCSX</title>
+<style>
+  :root {
+    --bg:#f5f5f5;--surface:#ffffff;--surface2:#f0f0f0;
+    --text:#1a1a1a;--text2:#666;--text3:#999;
+    --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
+    --blue:#185FA5;--blue-bg:#E6F1FB;--blue-dark:#0C447C;
+    --green:#0F6E56;--green-bg:#E1F5EE;
+    --red:#A32D2D;--red-bg:#FCEBEB;--red2:#993C1D;
+    --amber:#854F0B;--amber-bg:#FAEEDA;
+    --purple:#5B2D8E;--purple-bg:#F0EAF8;
+    --radius:10px;--radius-sm:7px;
+  }
+  @media(prefers-color-scheme:dark){:root{
+    --bg:#111;--surface:#1e1e1e;--surface2:#2a2a2a;
+    --text:#f0f0f0;--text2:#aaa;--text3:#666;
+    --border:rgba(255,255,255,0.10);--border2:rgba(255,255,255,0.20);
+    --blue:#4A9EE0;--blue-bg:#0a2a42;--blue-dark:#90C8F8;
+    --green:#3DBFA0;--green-bg:#0a2a22;
+    --red:#E06060;--red-bg:#2a0f0f;--red2:#E08060;
+    --amber:#E0A050;--amber-bg:#2a1a00;
+    --purple:#A07FD0;--purple-bg:#1a0f2a;
+  }}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:env(safe-area-inset-bottom,20px);}
+  .app{max-width:480px;margin:0 auto;padding:16px;}
+  .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .header-title{font-size:17px;font-weight:600;}
+  .header-sub{font-size:12px;color:var(--text2);margin-top:1px;}
+  .clock{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.5px;text-align:right;}
+  .clock-label{font-size:11px;color:var(--text3);text-align:right;}
+  .status-bar{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2);padding:6px 10px;background:var(--surface2);border-radius:var(--radius-sm);margin-bottom:12px;}
+  .sdot{width:6px;height:6px;border-radius:50%;background:var(--text3);flex-shrink:0;transition:background .3s;}
+  .sdot.live{background:#22c55e;}
+  .sdot.modified{background:#f59e0b;}
+  .srefresh{margin-left:auto;padding:2px 8px;font-size:11px;border:.5px solid var(--border2);border-radius:4px;background:transparent;color:var(--text2);cursor:pointer;}
+  .slabel{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px;}
+  /* Airport */
+  .apt-row{display:flex;gap:8px;margin-bottom:14px;}
+  .apt-btn{flex:1;display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);cursor:pointer;transition:border-color .15s,background .15s;}
+  .apt-btn.active{border-color:var(--blue);background:var(--blue-bg);}
+  .apt-code{font-size:15px;font-weight:600;}
+  .apt-sub{font-size:11px;color:var(--text2);margin-top:1px;}
+  .cb{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .cb.checked{background:var(--blue);border-color:var(--blue);}
+  .cb.checked::after{content:'✓';font-size:11px;color:#fff;font-weight:700;line-height:1;}
+  /* Flight card */
+  .fcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;margin-bottom:8px;}
+  .ftitle{font-size:16px;font-weight:600;}
+  .fdate{font-size:13px;font-weight:500;color:var(--blue);margin-top:4px;}
+  .fmeta{font-size:12px;color:var(--text2);margin-top:3px;}
+  .fstd{font-size:21px;font-weight:600;margin-top:7px;font-variant-numeric:tabular-nums;}
+  .fstd small{font-size:12px;color:var(--text2);font-weight:400;}
+  .badge{font-size:11px;padding:2px 7px;border-radius:4px;font-weight:600;margin-left:6px;}
+  .badge-etd{background:var(--amber-bg);color:var(--amber);}
+  .nav-row{display:flex;gap:8px;margin-bottom:14px;}
+  .nav-btn{flex:1;padding:9px;font-size:13px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);color:var(--text2);cursor:pointer;}
+  .nav-btn:active{background:var(--surface2);}
+  /* ETD box */
+  .etd-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:14px;}
+  .etd-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+  .etd-title{font-size:13px;font-weight:600;}
+  .etd-badge{font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;display:none;}
+  .etd-badge.on{background:var(--amber-bg);color:var(--amber);display:inline-block;}
+  .etd-row{display:flex;gap:8px;align-items:center;}
+  .etd-inp{flex:1;font-size:18px;font-weight:600;text-align:center;padding:9px 8px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:2px;}
+  .etd-inp::placeholder{font-size:14px;font-weight:400;color:var(--text3);letter-spacing:0;}
+  .etd-set{padding:9px 16px;font-size:14px;font-weight:600;border:none;border-radius:var(--radius-sm);background:var(--blue);color:#fff;cursor:pointer;}
+  .etd-rst{padding:9px 12px;font-size:13px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;}
+  .etd-hint{font-size:11px;color:var(--text3);margin-top:7px;}
+  .etd-hint.warn{color:var(--red);}
+  .etd-hint.ok{color:var(--amber);}
+  .divider{height:1px;background:var(--border);margin:14px 0;}
+  /* Timeline */
+  .tl{display:flex;flex-direction:column;gap:4px;}
+  .tli{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);}
+  .tli.done{border-color:var(--red);background:var(--red-bg);}
+  .tli.soon{border-color:var(--green);background:var(--green-bg);}
+  .tli.crew{border-style:dashed;border-color:var(--purple);background:var(--purple-bg);}
+  .tli.crew.done{border-color:var(--red);background:var(--red-bg);}
+  .tli.crew.soon{border-color:var(--green);background:var(--green-bg);}
+  .tli.apt{border-style:dashed;}
+  .tli.apt.done{border-color:var(--red);}
+  .tli.apt.soon{border-color:var(--green);}
+  .tldot{width:8px;height:8px;border-radius:50%;background:var(--border2);flex-shrink:0;}
+  .tli.done .tldot{background:var(--red);}
+  .tli.soon .tldot{background:var(--green);}
+  .tli.crew .tldot{background:var(--purple);}
+  .tli.crew.done .tldot{background:var(--red);}
+  .tli.crew.soon .tldot{background:var(--green);}
+  .tlname{font-size:13px;line-height:1.3;}
+  .tli.done .tlname{color:var(--red);}
+  .tli.soon .tlname{color:var(--green);}
+  .tli.crew .tlname{color:var(--purple);}
+  .tli.crew.done .tlname{color:var(--red);}
+  .tli.crew.soon .tlname{color:var(--green);}
+  .tlsub{font-size:11px;color:var(--text3);margin-top:2px;font-variant-numeric:tabular-nums;}
+  .tli.done .tlsub{color:var(--red2);}
+  .tlr{text-align:right;flex-shrink:0;}
+  .tlutc{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;}
+  .tli.done .tlutc{color:var(--red);}
+  .tli.soon .tlutc{color:var(--green);}
+  .tli.crew .tlutc{color:var(--purple);}
+  .tli.crew.done .tlutc{color:var(--red);}
+  .tli.crew.soon .tlutc{color:var(--green);}
+  .tldelta{font-size:11px;color:var(--text3);margin-top:2px;font-variant-numeric:tabular-nums;}
+  .tli.done .tldelta{color:var(--red2);}
+  .tli.soon .tldelta{color:var(--green);}
+  .std-line{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--radius-sm);border:2px solid var(--blue);background:var(--blue-bg);margin:4px 0;}
+  .stddot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex-shrink:0;}
+  .nofl{padding:24px;text-align:center;color:var(--text2);font-size:14px;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div>
+      <div class="header-title">Turnaround Tracker</div>
+      <div class="header-sub">BCSX · Swiss · Captain</div>
+    </div>
+    <div>
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="clock-label">UTC</div>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div class="sdot" id="sdot"></div>
+    <span id="stxt">Wird initialisiert…</span>
+    <button class="srefresh" onclick="refreshData()">↻ Neu laden</button>
+  </div>
+
+  <div class="slabel">Abflugort</div>
+  <div class="apt-row">
+    <button class="apt-btn" id="btn-ZRH" onclick="toggleApt('ZRH')">
+      <div class="cb" id="cb-ZRH"></div>
+      <div><div class="apt-code">ZRH</div><div class="apt-sub">APU −10 · DCL −30</div></div>
+    </button>
+    <button class="apt-btn" id="btn-GVA" onclick="toggleApt('GVA')">
+      <div class="cb" id="cb-GVA"></div>
+      <div><div class="apt-code">GVA</div><div class="apt-sub">APU −5 · DCL −15</div></div>
+    </button>
+  </div>
+
+  <div class="slabel">Aktueller Flug</div>
+  <div class="fcard" id="fcard"><div class="nofl">Wird geladen…</div></div>
+  <div class="nav-row">
+    <button class="nav-btn" onclick="prevF()">← Vorheriger</button>
+    <button class="nav-btn" onclick="nextF()">Nächster →</button>
+  </div>
+
+  <div class="etd-box">
+    <div class="etd-hdr">
+      <div class="etd-title">ETD / STD-Override</div>
+      <span class="etd-badge" id="etd-badge"></span>
+    </div>
+    <div class="etd-row">
+      <input class="etd-inp" id="etd-inp" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" oninput="fmtETD(this)"/>
+      <button class="etd-set" onclick="applyETD()">Setzen</button>
+      <button class="etd-rst" onclick="resetETD()">Reset</button>
+    </div>
+    <div class="etd-hint" id="etd-hint">Neue ETD (UTC) eingeben → Timeline passt sich sofort an</div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="slabel">Prozess-Zeitplan</div>
+  <div class="tl" id="tl"></div>
+</div>
+
+<script>
+const ICS_URL='https://schedule.swiss.com/1/2/56aeb9b3-9457-4853-915b-88c447da1bdb.ics';
+
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const MO=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+
+// Ground turnaround processes (relative to STD)
+const PROC=[
+  {label:'OGT Start',                  offset:-40},
+  {label:'Catering abgeschlossen',     offset:-23},
+  {label:'Cleaning abgeschlossen',     offset:-23},
+  {label:'A.S.S. abgeschlossen',       offset:-23},
+  {label:'Boarding (1. PAX an Bord)',  offset:-22},
+  {label:'Offload fehlender PAX/Bag',  offset:-8},
+  {label:'Loadsheet & NOTOC an Bord',  offset:-5},
+  {label:'Türen zu / Startup Request', offset:-3},
+  {label:'Pushback-Fzg. verbunden',    offset:-3},
+];
+
+// Crew reporting steps — only for first ZRH leg of day
+const CREW_PROC=[
+  {label:'Reporting Time (ZRH)',       offset:-75},
+  {label:'Arriving Security Control',  offset:-55},
+  {label:'Boarding Crew Bus',          offset:-50},
+  {label:'Time at Aeroplane',          offset:-45},
+];
+
+const APT_RULES={ZRH:{apu:-10,dcl:-30},GVA:{apu:-5,dcl:-15}};
+
+let FLIGHTS=[];
+let dataMode='cached';
+let selApt=null;
+let curIdx=-1;
+let etdOvr=null;
+
+function parseDT(s){
+  const m=s.match(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z/);
+  return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6])):null;
+}
+
+function parseICS(text){
+  const evts=text.split('BEGIN:VEVENT').slice(1);
+  const flights=[];
+  for(const ev of evts){
+    const sum=((ev.match(/SUMMARY:([^\r\n]+)/)||[])[1]||'').replace(/\\,/g,',').trim();
+    const dtstart=((ev.match(/DTSTART:([^\r\n]+)/)||[])[1]||'').trim();
+    const dtend=((ev.match(/DTEND:([^\r\n]+)/)||[])[1]||'').trim();
+    const loc=((ev.match(/LOCATION:([^\r\n]+)/)||[])[1]||'').trim();
+    // Only real LX flight legs
+    if(!sum.match(/^LX\d/))continue;
+    const std=parseDT(dtstart);
+    const end=parseDT(dtend);
+    if(!std)continue;
+    flights.push({summary:sum,std,end,location:loc});
+  }
+  return flights.sort((a,b)=>a.std-b.std);
+}
+
+// Determine if a flight is the first LX leg of its UTC date
+function isFirstLegOfDay(idx){
+  if(idx<0||idx>=FLIGHTS.length)return false;
+  const f=FLIGHTS[idx];
+  const fDay=utcDateStr(f.std);
+  for(let i=0;i<idx;i++){
+    if(FLIGHTS[i].summary.match(/^LX\d/)&&utcDateStr(FLIGHTS[i].std)===fDay)return false;
+  }
+  return true;
+}
+
+function utcDateStr(d){
+  return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate();
+}
+
+function setStatus(mode,msg){
+  dataMode=mode;
+  document.getElementById('stxt').textContent=msg;
+  const dot=document.getElementById('sdot');
+  dot.className='sdot '+(mode==='live'?'live':mode==='modified'?'modified':'');
+}
+
+async function tryLive(){
+  const proxies=[
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(ICS_URL),
+    'https://corsproxy.io/?'+encodeURIComponent(ICS_URL),
+    'https://thingproxy.freeboard.io/fetch/'+ICS_URL,
+  ];
+  for(const url of proxies){
+    try{
+      const ctrl=new AbortController();
+      const t=setTimeout(()=>ctrl.abort(),8000);
+      const r=await fetch(url,{signal:ctrl.signal});
+      clearTimeout(t);
+      if(!r.ok)continue;
+      const text=await r.text();
+      if(!text.includes('BEGIN:VCALENDAR'))continue;
+      const f=parseICS(text);
+      if(f.length===0)continue;
+      FLIGHTS=f;
+      return true;
+    }catch(e){}
+  }
+  return false;
+}
+
+// Embedded fallback — parsed from the live feed above
+const FALLBACK_ICS=`BEGIN:VCALENDAR
+BEGIN:VEVENT
+SUMMARY:LX430 ZRH 0735 LGW 0825 223 [FT]
+DTSTART:20260807T053500Z
+DTEND:20260807T072500Z
+LOCATION:ZRH
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX431 LGW 0925 ZRH 1205 223 [FT]
+DTSTART:20260807T082500Z
+DTEND:20260807T100500Z
+LOCATION:LGW
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1168 ZRH 1325 STR 1410 223 [FT]
+DTSTART:20260807T112500Z
+DTEND:20260807T121000Z
+LOCATION:ZRH
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1169 STR 1500 ZRH 1545 223 [FT]
+DTSTART:20260807T130000Z
+DTEND:20260807T134500Z
+LOCATION:STR
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1880 ZRH 1150 CLJ 1450 221 [CM]
+DTSTART:20260809T095000Z
+DTEND:20260809T115000Z
+LOCATION:ZRH
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1881 CLJ 1535 ZRH 1645 221 [CM]
+DTSTART:20260809T123500Z
+DTEND:20260809T144500Z
+LOCATION:CLJ
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX2808 ZRH 1705 GVA 1755 223 [DH]
+DTSTART:20260810T150500Z
+DTEND:20260810T155500Z
+LOCATION:ZRH
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX528 GVA 1905 NCE 2010 223 [CM]
+DTSTART:20260810T170500Z
+DTEND:20260810T181000Z
+LOCATION:GVA
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX529 NCE 2055 GVA 2155 223 [CM]
+DTSTART:20260810T185500Z
+DTEND:20260810T195500Z
+LOCATION:NCE
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX2078 GVA 1225 OPO 1345 223 [CM]
+DTSTART:20260811T102500Z
+DTEND:20260811T124500Z
+LOCATION:GVA
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX2079 OPO 1435 GVA 1745 223 [CM]
+DTSTART:20260811T133500Z
+DTEND:20260811T154500Z
+LOCATION:OPO
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX528 GVA 1855 NCE 2000 223 [CM]
+DTSTART:20260811T165500Z
+DTEND:20260811T180000Z
+LOCATION:GVA
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX529 NCE 2050 GVA 2150 223 [CM]
+DTSTART:20260811T185000Z
+DTEND:20260811T195000Z
+LOCATION:NCE
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX2813 GVA 1430 ZRH 1530 223 [DH]
+DTSTART:20260812T123000Z
+DTEND:20260812T133000Z
+LOCATION:GVA
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1418 ZRH 1730 BEG 1915 223 [CM]
+DTSTART:20260812T153000Z
+DTEND:20260812T171500Z
+LOCATION:ZRH
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1419 BEG 2000 ZRH 2155 223 [CM]
+DTSTART:20260812T180000Z
+DTEND:20260812T195500Z
+LOCATION:BEG
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX390 ZRH 0715 MAN 0815 223 [CM]
+DTSTART:20260821T051500Z
+DTEND:20260821T071500Z
+LOCATION:ZRH
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX391 MAN 0900 ZRH 1200 223 [CM]
+DTSTART:20260821T080000Z
+DTEND:20260821T100000Z
+LOCATION:MAN
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX2806 ZRH 1255 GVA 1355 320 [DH]
+DTSTART:20260821T105500Z
+DTEND:20260821T115500Z
+LOCATION:ZRH
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX2368 GVA 0640 AYT 1120 223 [CM]
+DTSTART:20260822T044000Z
+DTEND:20260822T082000Z
+LOCATION:GVA
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX2369 AYT 1210 GVA 1505 223 [CM]
+DTSTART:20260822T091000Z
+DTEND:20260822T130500Z
+LOCATION:AYT
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1080 GVA 0610 FRA 0725 223 [CM]
+DTSTART:20260823T041000Z
+DTEND:20260823T052500Z
+LOCATION:GVA
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1081 FRA 0810 GVA 0925 223 [CM]
+DTSTART:20260823T061000Z
+DTEND:20260823T072500Z
+LOCATION:FRA
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1082 GVA 1015 FRA 1135 223 [CM]
+DTSTART:20260823T081500Z
+DTEND:20260823T093500Z
+LOCATION:GVA
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1083 FRA 1225 GVA 1335 223 [CM]
+DTSTART:20260823T102500Z
+DTEND:20260823T113500Z
+LOCATION:FRA
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX2801 GVA 0600 ZRH 0645 223 [CM]
+DTSTART:20260824T040000Z
+DTEND:20260824T044500Z
+LOCATION:GVA
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX976 ZRH 0810 BER 0935 223 [CM]
+DTSTART:20260824T061000Z
+DTEND:20260824T073500Z
+LOCATION:ZRH
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX977 BER 1025 ZRH 1155 223 [CM]
+DTSTART:20260824T082500Z
+DTEND:20260824T095500Z
+LOCATION:BER
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX918 ZRH 1735 DRS 1855 223 [CM]
+DTSTART:20260828T153500Z
+DTEND:20260828T165500Z
+LOCATION:ZRH
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX919 DRS 1940 ZRH 2050 223 [CM]
+DTSTART:20260828T174000Z
+DTEND:20260828T185000Z
+LOCATION:DRS
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1482 ZRH 2200 PRG 2315 223 [CM]
+DTSTART:20260828T200000Z
+DTEND:20260828T211500Z
+LOCATION:ZRH
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1487 PRG 1455 ZRH 1615 221 [CM]
+DTSTART:20260829T125500Z
+DTEND:20260829T141500Z
+LOCATION:PRG
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1174 ZRH 1750 STR 1835 223 [CM]
+DTSTART:20260829T155000Z
+DTEND:20260829T163500Z
+LOCATION:ZRH
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX1175 STR 1925 ZRH 2010 223 [CM]
+DTSTART:20260829T172500Z
+DTEND:20260829T181000Z
+LOCATION:STR
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX2816 ZRH 2105 GVA 2155 223 [CM]
+DTSTART:20260829T190500Z
+DTEND:20260829T195500Z
+LOCATION:ZRH
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX2811 GVA 1455 ZRH 1555 32B [DH]
+DTSTART:20260830T125500Z
+DTEND:20260830T135500Z
+LOCATION:GVA
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX978 ZRH 1830 BER 1955 223 [CM]
+DTSTART:20260830T163000Z
+DTEND:20260830T175500Z
+LOCATION:ZRH
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:LX979 BER 2040 ZRH 2210 223 [CM]
+DTSTART:20260830T184000Z
+DTEND:20260830T201000Z
+LOCATION:BER
+END:VEVENT
+END:VCALENDAR`;
+
+async function refreshData(){
+  const btn=document.querySelector('.srefresh');
+  if(btn){btn.textContent='…';btn.disabled=true;}
+  setStatus('loading','Verbinde mit schedule.swiss.com…');
+  document.getElementById('sdot').className='sdot';
+  let live=false;
+  try{ live=await tryLive(); }catch(e){}
+  if(live){
+    setStatus('live','Live · schedule.swiss.com · '+fmtT(new Date())+' UTC');
+  } else {
+    FLIGHTS=parseICS(FALLBACK_ICS);
+    setStatus('cached','⚠ Kein Live-Zugriff · Gespeicherte Daten');
+  }
+  if(btn){btn.textContent='↻ Neu laden';btn.disabled=false;}
+  etdOvr=null; clearETDUI();
+  curIdx=autoSel(new Date());
+  renderCard(); renderTL();
+}
+
+function autoSel(now){
+  let best=-1;
+  for(let i=0;i<FLIGHTS.length;i++){
+    const ogt=addMin(FLIGHTS[i].std,-40);
+    const after=addMin(FLIGHTS[i].std,15);
+    if(now>=ogt&&now<=after){best=i;break;}
+    if(now<FLIGHTS[i].std){best=i;break;}
+  }
+  return(best===-1&&FLIGHTS.length>0)?FLIGHTS.length-1:best;
+}
+
+function addMin(d,m){return new Date(d.getTime()+m*60000);}
+function dMin(d,now){return Math.round((d-now)/60000);}
+function fmtT(d){return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')+'z';}
+function fmtDate(d){return WD[d.getUTCDay()]+', '+d.getUTCDate()+'. '+MO[d.getUTCMonth()]+' '+d.getUTCFullYear();}
+function fmtShort(d){return String(d.getUTCDate()).padStart(2,'0')+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.';}
+function fmtLT(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function fmtLTsmall(d){return '<span style="font-size:10px;opacity:.65;font-weight:400;letter-spacing:0;margin-left:3px;">'+fmtLT(d)+'</span>';}
+function effSTD(){
+  if(curIdx<0||curIdx>=FLIGHTS.length)return null;
+  return etdOvr||FLIGHTS[curIdx].std;
+}
+
+function toggleApt(code){
+  selApt=selApt===code?null:code;
+  ['ZRH','GVA'].forEach(c=>{
+    document.getElementById('cb-'+c).classList.toggle('checked',c===selApt);
+    document.getElementById('btn-'+c).classList.toggle('active',c===selApt);
+  });
+  renderTL();
+}
+
+function updateClock(){
+  const n=new Date();
+  document.getElementById('clock').textContent=
+    String(n.getUTCHours()).padStart(2,'0')+':'+
+    String(n.getUTCMinutes()).padStart(2,'0')+':'+
+    String(n.getUTCSeconds()).padStart(2,'0');
+}
+
+function renderCard(){
+  const el=document.getElementById('fcard');
+  if(curIdx<0||curIdx>=FLIGHTS.length){el.innerHTML='<div class="nofl">Kein Flug ausgewählt</div>';return;}
+  const f=FLIGHTS[curIdx];
+  const p=f.summary.split(' ');
+  const std=effSTD();
+  const mod=!!etdOvr;
+  const firstZRH=isFirstLegOfDay(curIdx)&&f.location==='ZRH';
+  el.innerHTML=`
+    <div class="ftitle">${p[0]}&nbsp;&nbsp;${p[1]} → ${p[3]}${mod?'<span class="badge badge-etd">ETD geändert</span>':''}</div>
+    <div class="fdate">📅 ${fmtDate(std)}</div>
+    <div class="fmeta">${f.location}&nbsp;·&nbsp;Flug ${curIdx+1} / ${FLIGHTS.length}${firstZRH?'&nbsp;·&nbsp;<span style="color:var(--purple);font-weight:600;">Erstes Leg · ZRH</span>':''}</div>
+    <div class="fstd">${mod?'ETD':'STD'}&nbsp;${fmtT(std)}${fmtLTsmall(std)}&nbsp;<small>( orig. STD ${fmtT(f.std)} · LT ${p[2]} )</small></div>
+  `;
+}
+
+function renderTL(){
+  const tl=document.getElementById('tl');
+  const std=effSTD();
+  if(!std){tl.innerHTML='<div class="nofl">Kein Flug ausgewählt</div>';return;}
+  const now=new Date();
+  const stdDs=fmtShort(std);
+  const f=FLIGHTS[curIdx];
+  const firstZRH=isFirstLegOfDay(curIdx)&&f.location==='ZRH';
+
+  let items=[];
+
+  // Crew steps only for first ZRH leg
+  if(firstZRH){
+    CREW_PROC.forEach(p=>items.push({label:p.label,offset:p.offset,type:'crew'}));
+  }
+
+  // APU/DCL if airport selected
+  if(selApt&&APT_RULES[selApt]){
+    const r=APT_RULES[selApt];
+    items.push({label:'APU Start ('+selApt+')',offset:r.apu,type:'apt'});
+    items.push({label:'DCL Request ('+selApt+')',offset:r.dcl,type:'apt'});
+  }
+
+  // Ground turnaround — Catering only for ZRH/GVA departures
+  const isHomeBase=['ZRH','GVA'].includes(f.location);
+  PROC.forEach(p=>{
+    if(p.label==='Catering abgeschlossen'&&!isHomeBase)return;
+    items.push({label:p.label,offset:p.offset,type:'proc'});
+  });
+
+  items.sort((a,b)=>a.offset-b.offset);
+
+  let html='';
+  for(const item of items){
+    const t=addMin(std,item.offset);
+    const dm=dMin(t,now);
+    const done=now>t;
+    const soon=!done&&dm<=5;
+    let cls='tli';
+    if(item.type==='crew')cls+=' crew';
+    else if(item.type==='apt')cls+=' apt';
+    if(done)cls+=' done';
+    else if(soon)cls+=' soon';
+
+    const tds=fmtShort(t);
+    const showDate=tds!==stdDs;
+    const deltaStr=done?'vor '+Math.abs(dm)+' min':dm===0?'jetzt':'in '+dm+' min';
+    const offsetStr='STD '+(item.offset>=0?'+':'')+item.offset+' min';
+
+    html+=`<div class="${cls}">
+      <div class="tldot"></div>
+      <div style="flex:1;min-width:0;">
+        <div class="tlname">${item.label}</div>
+        <div class="tlsub">${offsetStr}</div>
+      </div>
+      <div class="tlr">
+        <div class="tlutc">${showDate?'<span style="font-size:10px;opacity:.6;">'+tds+'&nbsp;</span>':''}${fmtT(t)}${fmtLTsmall(t)}</div>
+        <div class="tldelta">${deltaStr}</div>
+      </div>
+    </div>`;
+  }
+
+  const mod=!!etdOvr;
+  html+=`<div class="std-line">
+    <div class="stddot"></div>
+    <div style="flex:1;">
+      <div class="tlname" style="color:var(--blue-dark);font-weight:600;">${mod?'ETD':'STD'} · Block-off</div>
+      <div class="tlsub" style="color:var(--blue);">${fmtDate(std)}</div>
+    </div>
+    <div class="tlr"><div class="tlutc" style="color:var(--blue-dark);">${fmtT(std)}${fmtLTsmall(std)}</div></div>
+  </div>`;
+
+  tl.innerHTML=html;
+}
+
+function fmtETD(el){
+  let v=el.value.replace(/[^0-9]/g,'');
+  if(v.length>2)v=v.slice(0,2)+':'+v.slice(2,4);
+  el.value=v;
+}
+function applyETD(){
+  const inp=document.getElementById('etd-inp').value.trim();
+  const hint=document.getElementById('etd-hint');
+  const m=inp.match(/^(\d{1,2}):(\d{2})$/);
+  if(!m){hint.textContent='⚠ Format: HH:MM (z.B. 14:25)';hint.className='etd-hint warn';return;}
+  const hh=parseInt(m[1],10),mm=parseInt(m[2],10);
+  if(hh>23||mm>59){hint.textContent='⚠ Ungültige Zeit';hint.className='etd-hint warn';return;}
+  if(curIdx<0||curIdx>=FLIGHTS.length)return;
+  const orig=FLIGHTS[curIdx].std;
+  const ov=new Date(Date.UTC(orig.getUTCFullYear(),orig.getUTCMonth(),orig.getUTCDate(),hh,mm,0));
+  if(ov<addMin(orig,-180))ov.setUTCDate(ov.getUTCDate()+1);
+  etdOvr=ov;
+  const badge=document.getElementById('etd-badge');
+  badge.className='etd-badge on'; badge.textContent='ETD '+fmtT(ov);
+  hint.textContent='Timeline basiert auf ETD '+fmtT(ov)+' UTC';
+  hint.className='etd-hint ok';
+  setStatus('modified','ETD-Override aktiv · '+fmtT(ov)+' UTC');
+  renderCard(); renderTL();
+}
+function clearETDUI(){
+  document.getElementById('etd-inp').value='';
+  const b=document.getElementById('etd-badge');
+  b.className='etd-badge';b.textContent='';
+  const h=document.getElementById('etd-hint');
+  h.textContent='Neue ETD (UTC) eingeben → Timeline passt sich sofort an';
+  h.className='etd-hint';
+}
+function resetETD(){
+  etdOvr=null; clearETDUI();
+  if(dataMode==='modified')setStatus('cached','Gespeicherte Daten · ETD zurückgesetzt');
+  renderCard(); renderTL();
+}
+function prevF(){if(curIdx>0){curIdx--;etdOvr=null;clearETDUI();renderCard();renderTL();}}
+function nextF(){if(curIdx<FLIGHTS.length-1){curIdx++;etdOvr=null;clearETDUI();renderCard();renderTL();}}
+
+// Boot: show fallback immediately, then try live in background
+FLIGHTS=parseICS(FALLBACK_ICS);
+setStatus('cached','Gespeicherte Daten · Stand 19.07.2026');
+curIdx=autoSel(new Date());
+updateClock();
+renderCard();
+renderTL();
+setInterval(updateClock,1000);
+setInterval(renderTL,30000);
+
+tryLive().then(live=>{
+  if(live){
+    setStatus('live','Live · schedule.swiss.com · '+fmtT(new Date())+' UTC');
+    curIdx=autoSel(new Date());
+    renderCard(); renderTL();
+  }
+});
+</script>
+</body>
+</html>
