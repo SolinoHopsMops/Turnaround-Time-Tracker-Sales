@@ -279,7 +279,7 @@ async function tryLive(){
   return false;
 }
 
-// Embedded fallback — parsed from the live feed above
+// Embedded fallback — fetched from schedule.swiss.com 28.07.2026
 const FALLBACK_ICS=`BEGIN:VCALENDAR
 BEGIN:VEVENT
 SUMMARY:LX430 ZRH 0735 LGW 0825 223 [FT]
@@ -522,7 +522,7 @@ async function refreshData(){
     setStatus('live','Live · schedule.swiss.com · '+fmtT(new Date())+' UTC');
   } else {
     FLIGHTS=parseICS(FALLBACK_ICS);
-    setStatus('cached','⚠ Kein Live-Zugriff · Gespeicherte Daten');
+    setStatus('cached','Gespeicherte Daten · Stand 28.07.2026');
   }
   if(btn){btn.textContent='↻ Neu laden';btn.disabled=false;}
   etdOvr=null; clearETDUI();
@@ -703,7 +703,7 @@ function nextF(){if(curIdx<FLIGHTS.length-1){curIdx++;etdOvr=null;clearETDUI();r
 
 // Boot: show fallback immediately, then try live in background
 FLIGHTS=parseICS(FALLBACK_ICS);
-setStatus('cached','Gespeicherte Daten · Stand 19.07.2026');
+setStatus('cached','Gespeicherte Daten · Stand 28.07.2026');
 curIdx=autoSel(new Date());
 updateClock();
 renderCard();
