@@ -144,6 +144,25 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
 .std-line{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--radius-sm);border:2px solid var(--blue);background:var(--blue-bg);margin:4px 0;}
 .stddot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex-shrink:0;}
 .nofl{padding:24px;text-align:center;color:var(--text2);font-size:14px;}
+/* Protocol log */
+.log-clear-btn{font-size:11px;padding:2px 8px;border:.5px solid var(--border2);border-radius:4px;background:transparent;color:var(--text3);cursor:pointer;}
+.log-empty{font-size:12px;color:var(--text3);text-align:center;padding:12px 0;}
+.log-entry{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:var(--radius-sm);background:var(--surface);border:.5px solid var(--border);margin-bottom:4px;}
+.log-entry.late{border-color:var(--red);background:var(--red-bg);}
+.log-entry.early{border-color:var(--green);background:var(--green-bg);}
+.log-dot{width:7px;height:7px;border-radius:50%;background:var(--text3);flex-shrink:0;margin-top:4px;}
+.log-entry.late .log-dot{background:var(--red);}
+.log-entry.early .log-dot{background:var(--green);}
+.log-name{font-size:12px;font-weight:500;color:var(--text);line-height:1.4;}
+.log-entry.late .log-name{color:var(--red);}
+.log-entry.early .log-name{color:var(--green);}
+.log-meta{font-size:11px;color:var(--text3);margin-top:2px;}
+.log-entry.late .log-meta{color:var(--red2);}
+.log-delta{font-size:11px;font-weight:600;margin-left:4px;}
+.log-delta.late{color:var(--red);}
+.log-delta.early{color:var(--green);}
+.log-delta.ontime{color:var(--green);}
+.log-copy-btn{margin-left:auto;font-size:11px;padding:2px 7px;border:.5px solid var(--border2);border-radius:4px;background:transparent;color:var(--text3);cursor:pointer;flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -206,6 +225,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
   <div class="divider"></div>
   <div class="slabel">Prozess-Zeitplan</div>
   <div class="tl" id="tl"></div>
+
+  <div class="divider"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+    <div class="slabel" style="margin-bottom:0;">Turnaround Protokoll</div>
+    <button class="log-clear-btn" onclick="clearLog()">Löschen</button>
+  </div>
+  <div id="log-section"><div class="log-empty">Noch keine Einträge — abhaken startet die Aufzeichnung.</div></div>
 </div>
 
 <script>
@@ -239,6 +265,8 @@ let etdOvr=null;
 let activeICSUrl='';
 // manualOverrides: key = item key string, value = true (force done) | false (force undone)
 let manualOverrides={};
+// flightLog: array of log entries for current flight
+let flightLog=[];
 
 // ── Parsing ──────────────────────────────────────────
 function parseDT(s){
@@ -512,19 +540,111 @@ function renderCard(){
 }
 function itemKey(item){return item.type+'|'+item.offset+'|'+item.label;}
 
-function toggleManual(key,currentDone){
-  // If currently done (time or manual) → force undone; if not done → force done
-  if(manualOverrides[key]===true){
-    // was manually forced done → remove override (revert to time-based)
+// Called from onclick — uses index to avoid string-escaping issues in HTML attributes
+function toggleManualIdx(idx,timeDone,scheduledTS){
+  const item=window._tlItems&&window._tlItems[idx];
+  if(!item)return;
+  toggleManual(itemKey(item),timeDone,item.label,scheduledTS);
+}
+
+function toggleManual(key,currentDone,label,scheduledTS){
+  const now=new Date();
+  const scheduledTime=new Date(scheduledTS);
+  const prevOverride=manualOverrides[key];
+
+  if(prevOverride===true){
+    // Was manually forced done → undo: remove from log too
     delete manualOverrides[key];
-  } else if(manualOverrides[key]===false){
-    // was manually forced undone → remove override (revert to time-based)
+    flightLog=flightLog.filter(e=>e.key!==key);
+  } else if(prevOverride===false){
+    // Was manually forced undone → revert to time-based
     delete manualOverrides[key];
+    flightLog=flightLog.filter(e=>e.key!==key);
   } else {
-    // no override yet → toggle opposite of current time-based state
-    manualOverrides[key]=!currentDone;
+    // No override yet
+    const newDone=!currentDone;
+    manualOverrides[key]=newDone;
+    if(newDone){
+      // Marking as done → record timestamp
+      const diffMin=Math.round((now-scheduledTime)/60000);
+      flightLog=flightLog.filter(e=>e.key!==key); // remove any previous entry
+      flightLog.push({
+        key,
+        label,
+        scheduledTime,
+        actualTime:new Date(now),
+        diffMin, // positive = late, negative = early
+        manualAt:new Date(now),
+      });
+      // Sort log by actualTime
+      flightLog.sort((a,b)=>a.actualTime-b.actualTime);
+    } else {
+      // Marking as not done → remove log entry
+      flightLog=flightLog.filter(e=>e.key!==key);
+    }
   }
   renderTL();
+  renderLog();
+}
+
+function renderLog(){
+  const el=document.getElementById('log-section');
+  if(!el)return;
+  if(flightLog.length===0){
+    el.innerHTML='<div class="log-empty">Noch keine Einträge — abhaken startet die Aufzeichnung.</div>';
+    return;
+  }
+  const f=curIdx>=0?FLIGHTS[curIdx]:null;
+  const flightId=f?f.summary.split(' ').slice(0,4).join(' '):'';
+
+  let html='';
+  for(const e of flightLog){
+    const late=e.diffMin>0;
+    const early=e.diffMin<0;
+    const ontime=e.diffMin===0;
+    const cls='log-entry'+(late?' late':early?' early':'');
+    const absDiff=Math.abs(e.diffMin);
+    const diffStr=ontime?'pünktlich':late?'+'+absDiff+' min zu spät':absDiff+' min früher';
+    const diffCls=late?'late':early?'early':'ontime';
+    html+=`<div class="${cls}">
+      <div class="log-dot"></div>
+      <div style="flex:1;min-width:0;">
+        <div class="log-name">${e.label}</div>
+        <div class="log-meta">
+          Soll: ${fmtT(e.scheduledTime)} UTC &nbsp;·&nbsp;
+          Ist: ${fmtT(e.actualTime)} UTC ${fmtLTs(e.actualTime)}
+          &nbsp;<span class="log-delta ${diffCls}">${diffStr}</span>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // Copy button for report
+  html+=`<button class="log-copy-btn" style="margin-top:8px;width:100%;padding:8px;" onclick="copyLog()">📋 Report kopieren</button>`;
+  el.innerHTML=html;
+}
+
+function copyLog(){
+  if(!flightLog.length)return;
+  const f=curIdx>=0?FLIGHTS[curIdx]:null;
+  const flightId=f?f.summary:'';
+  let text=`Turnaround Protokoll\n${flightId}\n${'─'.repeat(30)}\n`;
+  for(const e of flightLog){
+    const late=e.diffMin>0,early=e.diffMin<0;
+    const diffStr=e.diffMin===0?'±0':late?'+'+e.diffMin+' min':e.diffMin+' min';
+    text+=`${e.label}\n  Soll: ${fmtT(e.scheduledTime)}z  |  Ist: ${fmtT(e.actualTime)}z  |  ${diffStr}\n`;
+  }
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=document.querySelector('.log-copy-btn');
+    if(btn){btn.textContent='✓ Kopiert';setTimeout(()=>btn.textContent='📋 Report kopieren',2000);}
+  }).catch(()=>{
+    alert(text);
+  });
+}
+
+function clearLog(){
+  flightLog=[];
+  renderLog();
 }
 
 function renderTL(){
@@ -555,8 +675,12 @@ function renderTL(){
   });
   items.sort((a,b)=>a.offset-b.offset);
 
+  // Store items globally so tick buttons can reference by index (avoids JSON/quote issues in onclick)
+  window._tlItems=items;
+
   let html='';
-  for(const item of items){
+  for(let i=0;i<items.length;i++){
+    const item=items[i];
     const t=addMin(std,item.offset);
     const dm=dMin(t,now);
     const timeDone=now>t;
@@ -566,7 +690,6 @@ function renderTL(){
     const effectiveDone=hasOverride?manualOverrides[key]:timeDone;
     const manuallySet=hasOverride;
 
-    // Build CSS class
     let cls='tli';
     if(item.type==='crew')cls+=' crew';
     else if(item.type==='apt')cls+=' apt';
@@ -581,7 +704,6 @@ function renderTL(){
     const showDate=tds!==stdDs;
     const deltaStr=timeDone?'vor '+Math.abs(dm)+' min':dm===0?'jetzt':'in '+dm+' min';
 
-    // Tick button icon: ✓ if done, ↺ if manually overridden back, ○ if pending
     let tickIcon='○';
     let tickTitle='Als erledigt markieren';
     if(effectiveDone){
@@ -593,7 +715,7 @@ function renderTL(){
     }
 
     html+=`<div class="${cls}">
-      <button class="tick-btn" onclick="toggleManual('${key}',${timeDone})" title="${tickTitle}">${tickIcon}</button>
+      <button class="tick-btn" onclick="toggleManualIdx(${i},${timeDone},${t.getTime()})" title="${tickTitle}">${tickIcon}</button>
       <div style="flex:1;min-width:0;">
         <div class="tlname">${item.label}${manuallySet?'<span style="font-size:10px;opacity:.6;margin-left:4px;">(manuell)</span>':''}</div>
         <div class="tlsub">STD ${item.offset>=0?'+':''}${item.offset} min</div>
@@ -651,8 +773,8 @@ function resetETD(){
   if(dataMode==='modified')setStatus('cached','ETD zurückgesetzt');
   renderCard();renderTL();
 }
-function prevF(){if(curIdx>0){curIdx--;etdOvr=null;manualOverrides={};clearETDUI();renderCard();renderTL();}}
-function nextF(){if(curIdx<FLIGHTS.length-1){curIdx++;etdOvr=null;manualOverrides={};clearETDUI();renderCard();renderTL();}}
+function prevF(){if(curIdx>0){curIdx--;etdOvr=null;manualOverrides={};flightLog=[];clearETDUI();renderCard();renderTL();renderLog();}}
+function nextF(){if(curIdx<FLIGHTS.length-1){curIdx++;etdOvr=null;manualOverrides={};flightLog=[];clearETDUI();renderCard();renderTL();renderLog();}}
 
 // ── Boot ──────────────────────────────────────────────
 setInterval(updateClock,1000);
@@ -661,14 +783,13 @@ updateClock();
 
 const saved=getSavedUrl();
 if(saved){
-  // Known user — go straight to app
   activeICSUrl=saved;
   hideSetup();
   refreshData();
 } else {
-  // First time — show setup
   showSetup();
 }
+renderLog();
 </script>
 </body>
 </html>
