@@ -100,46 +100,77 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
 /* Timeline */
 .tl{display:flex;flex-direction:column;gap:4px;}
 .tli{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);}
-.tli.done{border-color:var(--red);background:var(--red-bg);}
-.tli.soon{border-color:var(--green);background:var(--green-bg);}
-.tli.manual-done{border-color:var(--red);background:var(--red-bg);}
+
+/* Zeit abgelaufen, keine Aktion → grün */
+.tli.done{border-color:var(--green);background:var(--green-bg);}
+/* Manuell vor der Zeit abgehakt → grün */
+.tli.manual-early{border-color:var(--green);background:var(--green-bg);}
+/* Manuell nach der Zeit abgehakt → rot */
+.tli.manual-late{border-color:var(--red);background:var(--red-bg);}
+/* Manuell als offen markiert obwohl Zeit durch → neutral */
 .tli.manual-undone{border-color:var(--border);background:var(--surface);}
+/* Nächster Schritt in <5 min → leicht grün angedeutet */
+.tli.soon{border-color:var(--green);background:var(--green-bg);opacity:.6;}
+
+/* Crew dashed border base */
 .tli.crew{border-style:dashed;border-color:var(--purple);background:var(--purple-bg);}
-.tli.crew.done,.tli.crew.manual-done{border-color:var(--red);background:var(--red-bg);}
-.tli.crew.soon{border-color:var(--green);background:var(--green-bg);}
+.tli.crew.done,.tli.crew.manual-early{border-color:var(--green);background:var(--green-bg);}
+.tli.crew.manual-late{border-color:var(--red);background:var(--red-bg);}
+.tli.crew.manual-undone{border-color:var(--border);background:var(--surface);}
+.tli.crew.soon{border-style:dashed;border-color:var(--green);background:var(--green-bg);opacity:.6;}
+/* APU/DCL dashed */
 .tli.apt{border-style:dashed;}
+.tli.apt.done,.tli.apt.manual-early{border-color:var(--green);}
+.tli.apt.manual-late{border-color:var(--red);}
+
+/* Dot */
 .tldot{width:8px;height:8px;border-radius:50%;background:var(--border2);flex-shrink:0;}
-.tli.done .tldot,.tli.manual-done .tldot{background:var(--red);}
-.tli.soon .tldot{background:var(--green);}
+.tli.done .tldot,.tli.manual-early .tldot,.tli.soon .tldot{background:var(--green);}
+.tli.manual-late .tldot{background:var(--red);}
 .tli.manual-undone .tldot{background:var(--border2);}
 .tli.crew .tldot{background:var(--purple);}
-.tli.crew.done .tldot,.tli.crew.manual-done .tldot{background:var(--red);}
+.tli.crew.done .tldot,.tli.crew.manual-early .tldot{background:var(--green);}
+.tli.crew.manual-late .tldot{background:var(--red);}
+
+/* Name */
 .tlname{font-size:13px;line-height:1.3;}
-.tli.done .tlname,.tli.manual-done .tlname{color:var(--red);}
-.tli.soon .tlname{color:var(--green);}
+.tli.done .tlname,.tli.manual-early .tlname,.tli.soon .tlname{color:var(--green);}
+.tli.manual-late .tlname{color:var(--red);}
 .tli.manual-undone .tlname{color:var(--text);}
 .tli.crew .tlname{color:var(--purple);}
-.tli.crew.done .tlname,.tli.crew.manual-done .tlname{color:var(--red);}
+.tli.crew.done .tlname,.tli.crew.manual-early .tlname{color:var(--green);}
+.tli.crew.manual-late .tlname{color:var(--red);}
 .tli.crew.soon .tlname{color:var(--green);}
+
+/* Sub */
 .tlsub{font-size:11px;color:var(--text3);margin-top:2px;}
-.tli.done .tlsub,.tli.manual-done .tlsub{color:var(--red2);}
+.tli.done .tlsub,.tli.manual-early .tlsub{color:var(--green);}
+.tli.manual-late .tlsub{color:var(--red2);}
+
+/* Right UTC */
 .tlr{text-align:right;flex-shrink:0;}
 .tlutc{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;}
-.tli.done .tlutc,.tli.manual-done .tlutc{color:var(--red);}
-.tli.soon .tlutc{color:var(--green);}
+.tli.done .tlutc,.tli.manual-early .tlutc,.tli.soon .tlutc{color:var(--green);}
+.tli.manual-late .tlutc{color:var(--red);}
 .tli.manual-undone .tlutc{color:var(--text);}
 .tli.crew .tlutc{color:var(--purple);}
-.tli.crew.done .tlutc,.tli.crew.manual-done .tlutc{color:var(--red);}
+.tli.crew.done .tlutc,.tli.crew.manual-early .tlutc{color:var(--green);}
+.tli.crew.manual-late .tlutc{color:var(--red);}
 .tli.crew.soon .tlutc{color:var(--green);}
+
+/* Delta */
 .tldelta{font-size:11px;color:var(--text3);margin-top:2px;font-variant-numeric:tabular-nums;}
-.tli.done .tldelta,.tli.manual-done .tldelta{color:var(--red2);}
+.tli.done .tldelta,.tli.manual-early .tldelta{color:var(--green);}
+.tli.manual-late .tldelta{color:var(--red2);}
 .tli.soon .tldelta{color:var(--green);}
+
 /* Tick button */
 .tick-btn{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border2);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;color:var(--text3);transition:all .15s;}
 .tick-btn:active{opacity:.7;}
-.tli.done .tick-btn,.tli.manual-done .tick-btn{border-color:var(--red);color:var(--red);background:rgba(163,45,45,.1);}
-.tli.soon .tick-btn{border-color:var(--green);color:var(--green);}
+.tli.done .tick-btn,.tli.manual-early .tick-btn,.tli.soon .tick-btn{border-color:var(--green);color:var(--green);background:rgba(15,110,86,.1);}
+.tli.manual-late .tick-btn{border-color:var(--red);color:var(--red);background:rgba(163,45,45,.1);}
 .tli.manual-undone .tick-btn{border-color:var(--border2);color:var(--text3);}
+
 /* std line */
 .std-line{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--radius-sm);border:2px solid var(--blue);background:var(--blue-bg);margin:4px 0;}
 .stddot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex-shrink:0;}
@@ -693,11 +724,18 @@ function renderTL(){
     let cls='tli';
     if(item.type==='crew')cls+=' crew';
     else if(item.type==='apt')cls+=' apt';
-    if(effectiveDone){
-      cls+=manuallySet&&!timeDone?' manual-done':' done';
-    } else {
-      if(manuallySet&&timeDone)cls+=' manual-undone';
-      else if(soon)cls+=' soon';
+
+    if(hasOverride&&manualOverrides[key]===true){
+      // Manually marked done — was it before or after scheduled time?
+      cls+=timeDone?' manual-late':' manual-early';
+    } else if(hasOverride&&manualOverrides[key]===false){
+      // Manually marked undone despite time being past
+      cls+=' manual-undone';
+    } else if(timeDone){
+      // Time passed, no manual action → green
+      cls+=' done';
+    } else if(soon){
+      cls+=' soon';
     }
 
     const tds=fmtShort(t);
@@ -706,12 +744,15 @@ function renderTL(){
 
     let tickIcon='○';
     let tickTitle='Als erledigt markieren';
-    if(effectiveDone){
+    if(hasOverride&&manualOverrides[key]===true){
       tickIcon='✓';
-      tickTitle=manuallySet&&!timeDone?'Manuell erledigt – tippen zum Aufheben':'Zeitlich erledigt – tippen zum Zurücksetzen';
-    } else if(manuallySet&&timeDone){
+      tickTitle=timeDone?'Zu spät abgehakt – tippen zum Aufheben':'Früh abgehakt – tippen zum Aufheben';
+    } else if(hasOverride&&manualOverrides[key]===false){
       tickIcon='↺';
-      tickTitle='Manuell offen – tippen zum Aufheben';
+      tickTitle='Manuell offen gehalten – tippen zum Aufheben';
+    } else if(timeDone){
+      tickIcon='✓';
+      tickTitle='Zeitlich erledigt – tippen um als offen zu markieren';
     }
 
     html+=`<div class="${cls}">
