@@ -99,82 +99,86 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
 
 /* Timeline */
 .tl{display:flex;flex-direction:column;gap:4px;}
-.tli{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);}
-
-/* Zeit abgelaufen, keine Aktion → grün */
-.tli.done{border-color:var(--green);background:var(--green-bg);}
-/* Manuell vor der Zeit abgehakt → grün */
+.tli{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);font:inherit;-webkit-appearance:none;width:100%;text-align:left;cursor:pointer;flex-wrap:wrap;}
+/* Overdue: Zeit abgelaufen, nicht manuell bestätigt → Amber */
+.tli.overdue{border-color:var(--amber);background:var(--amber-bg);}
+/* Manuell vor der Zeit → Grün */
 .tli.manual-early{border-color:var(--green);background:var(--green-bg);}
-/* Manuell nach der Zeit abgehakt → rot */
+/* Manuell nach der Zeit → Rot */
 .tli.manual-late{border-color:var(--red);background:var(--red-bg);}
-/* Manuell als offen markiert obwohl Zeit durch → neutral */
+/* Manuell offen gehalten → Neutral */
 .tli.manual-undone{border-color:var(--border);background:var(--surface);}
-/* Nächster Schritt in <5 min → leicht grün angedeutet */
-.tli.soon{border-color:var(--green);background:var(--green-bg);opacity:.6;}
-
-/* Crew dashed border base */
+/* Nächster Schritt <5 min → Amber gedimmt */
+.tli.soon{border-color:var(--amber);background:var(--amber-bg);opacity:.55;}
+/* Crew / APT */
 .tli.crew{border-style:dashed;border-color:var(--purple);background:var(--purple-bg);}
-.tli.crew.done,.tli.crew.manual-early{border-color:var(--green);background:var(--green-bg);}
+.tli.crew.overdue{border-color:var(--amber);background:var(--amber-bg);}
+.tli.crew.manual-early{border-color:var(--green);background:var(--green-bg);}
 .tli.crew.manual-late{border-color:var(--red);background:var(--red-bg);}
-.tli.crew.manual-undone{border-color:var(--border);background:var(--surface);}
-.tli.crew.soon{border-style:dashed;border-color:var(--green);background:var(--green-bg);opacity:.6;}
-/* APU/DCL dashed */
+.tli.crew.manual-undone{border-style:dashed;border-color:var(--border);background:var(--surface);}
 .tli.apt{border-style:dashed;}
-.tli.apt.done,.tli.apt.manual-early{border-color:var(--green);}
+.tli.apt.overdue{border-color:var(--amber);}
+.tli.apt.manual-early{border-color:var(--green);}
 .tli.apt.manual-late{border-color:var(--red);}
-
 /* Dot */
 .tldot{width:8px;height:8px;border-radius:50%;background:var(--border2);flex-shrink:0;}
-.tli.done .tldot,.tli.manual-early .tldot,.tli.soon .tldot{background:var(--green);}
+.tli.overdue .tldot,.tli.soon .tldot{background:var(--amber);}
+.tli.manual-early .tldot{background:var(--green);}
 .tli.manual-late .tldot{background:var(--red);}
-.tli.manual-undone .tldot{background:var(--border2);}
 .tli.crew .tldot{background:var(--purple);}
-.tli.crew.done .tldot,.tli.crew.manual-early .tldot{background:var(--green);}
+.tli.crew.overdue .tldot{background:var(--amber);}
+.tli.crew.manual-early .tldot{background:var(--green);}
 .tli.crew.manual-late .tldot{background:var(--red);}
-
 /* Name */
 .tlname{font-size:13px;line-height:1.3;}
-.tli.done .tlname,.tli.manual-early .tlname,.tli.soon .tlname{color:var(--green);}
+.tli.overdue .tlname,.tli.soon .tlname{color:var(--amber);}
+.tli.manual-early .tlname{color:var(--green);}
 .tli.manual-late .tlname{color:var(--red);}
-.tli.manual-undone .tlname{color:var(--text);}
 .tli.crew .tlname{color:var(--purple);}
-.tli.crew.done .tlname,.tli.crew.manual-early .tlname{color:var(--green);}
+.tli.crew.overdue .tlname{color:var(--amber);}
+.tli.crew.manual-early .tlname{color:var(--green);}
 .tli.crew.manual-late .tlname{color:var(--red);}
-.tli.crew.soon .tlname{color:var(--green);}
-
 /* Sub */
 .tlsub{font-size:11px;color:var(--text3);margin-top:2px;}
-.tli.done .tlsub,.tli.manual-early .tlsub{color:var(--green);}
+.tli.overdue .tlsub{color:var(--amber);}
+.tli.manual-early .tlsub{color:var(--green);}
 .tli.manual-late .tlsub{color:var(--red2);}
-
-/* Right UTC */
+/* UTC */
 .tlr{text-align:right;flex-shrink:0;}
 .tlutc{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;}
-.tli.done .tlutc,.tli.manual-early .tlutc,.tli.soon .tlutc{color:var(--green);}
+.tli.overdue .tlutc,.tli.soon .tlutc{color:var(--amber);}
+.tli.manual-early .tlutc{color:var(--green);}
 .tli.manual-late .tlutc{color:var(--red);}
-.tli.manual-undone .tlutc{color:var(--text);}
 .tli.crew .tlutc{color:var(--purple);}
-.tli.crew.done .tlutc,.tli.crew.manual-early .tlutc{color:var(--green);}
+.tli.crew.overdue .tlutc{color:var(--amber);}
+.tli.crew.manual-early .tlutc{color:var(--green);}
 .tli.crew.manual-late .tlutc{color:var(--red);}
-.tli.crew.soon .tlutc{color:var(--green);}
-
 /* Delta */
 .tldelta{font-size:11px;color:var(--text3);margin-top:2px;font-variant-numeric:tabular-nums;}
-.tli.done .tldelta,.tli.manual-early .tldelta{color:var(--green);}
+.tli.overdue .tldelta{color:var(--amber);}
+.tli.manual-early .tldelta{color:var(--green);}
 .tli.manual-late .tldelta{color:var(--red2);}
-.tli.soon .tldelta{color:var(--green);}
-
-/* Tick indicator (right side icon) */
-.tick-indicator{font-size:16px;flex-shrink:0;margin-left:6px;opacity:.5;}
-.tli.done .tick-indicator,.tli.manual-early .tick-indicator,.tli.soon .tick-indicator{color:var(--green);opacity:1;}
+.tli.soon .tldelta{color:var(--amber);}
+/* Tick indicator */
+.tick-indicator{font-size:16px;flex-shrink:0;margin-left:6px;opacity:.25;}
+.tli.overdue .tick-indicator{color:var(--amber);opacity:.8;}
+.tli.manual-early .tick-indicator{color:var(--green);opacity:1;}
 .tli.manual-late .tick-indicator{color:var(--red);opacity:1;}
-.tli.manual-undone .tick-indicator{opacity:.4;}
-/* tli as button reset */
-button.tli{font:inherit;border-radius:var(--radius-sm);-webkit-appearance:none;}
+.tli.manual-undone .tick-indicator{opacity:.25;}
 button.tli:active{opacity:.75;transform:scale(.99);}
-
-/* std line */
-.std-line{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--radius-sm);border:2px solid var(--blue);background:var(--blue-bg);margin:4px 0;}
+/* Inline time edit row — appears inside .tli when open */
+.tli-edit{display:none;width:100%;margin-top:7px;padding-top:7px;border-top:1px solid rgba(0,0,0,.08);gap:6px;align-items:center;}
+.tli-edit.open{display:flex;}
+.tli-edit-inp{flex:1;font-size:15px;font-weight:600;text-align:center;padding:6px 8px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:1px;}
+.tli-edit-save{padding:6px 12px;font-size:13px;font-weight:600;border:none;border-radius:var(--radius-sm);background:var(--blue);color:#fff;cursor:pointer;}
+.tli-edit-cancel{padding:6px 10px;font-size:13px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;}
+/* STD Block-off as button */
+.std-line{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--radius-sm);border:2px solid var(--blue);background:var(--blue-bg);margin:4px 0;width:100%;text-align:left;font:inherit;-webkit-appearance:none;cursor:pointer;flex-wrap:wrap;}
+.std-line:active{opacity:.8;}
+.std-line.checked{border-color:var(--green);background:var(--green-bg);}
+.std-line.checked .stddot{background:var(--green);}
+.std-line.overdue{border-color:var(--amber);background:var(--amber-bg);}
+.std-line.overdue .stddot{background:var(--amber);}
 .stddot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex-shrink:0;}
 .nofl{padding:24px;text-align:center;color:var(--text2);font-size:14px;}
 /* Protocol log */
@@ -298,8 +302,12 @@ let etdOvr=null;
 let activeICSUrl='';
 // manualOverrides: key = item key string, value = true (force done) | false (force undone)
 let manualOverrides={};
+// manualTimes: key → Date of actual completion (for time override)
+let manualTimes={};
 // flightLog: array of log entries for current flight
 let flightLog=[];
+// currently open inline edit key
+window._editOpen=null;
 
 // ── Parsing ──────────────────────────────────────────
 function parseDT(s){
@@ -573,6 +581,76 @@ function renderCard(){
 }
 function itemKey(item){return item.type+'|'+item.offset+'|'+item.label;}
 
+// Single tap = toggle, double tap on already-checked = open time edit
+function handleTliClick(event,idx,timeDone,scheduledTS){
+  const item=window._tlItems&&window._tlItems[idx];
+  if(!item)return;
+  const key=itemKey(item);
+  const alreadyDone=manualOverrides[key]===true;
+  if(alreadyDone){
+    // Already manually checked → open time editor instead of toggling off
+    window._editOpen=(window._editOpen===key)?null:key;
+    renderTL();
+    if(window._editOpen){
+      setTimeout(()=>{
+        const inp=document.getElementById('edit-inp-'+idx);
+        if(inp){inp.focus();inp.select();}
+      },50);
+    }
+  } else {
+    window._editOpen=null;
+    toggleManualIdx(idx,timeDone,scheduledTS);
+  }
+}
+
+function saveEditTime(idx,scheduledTS){
+  const item=window._tlItems&&window._tlItems[idx];
+  if(!item)return;
+  const key=itemKey(item);
+  const inp=document.getElementById('edit-inp-'+idx);
+  if(!inp)return;
+  const val=inp.value.trim();
+  const m=val.match(/^(\d{1,2}):(\d{2})$/);
+  if(!m){inp.style.borderColor='var(--red)';return;}
+  const hh=parseInt(m[1],10),mm=parseInt(m[2],10);
+  if(hh>23||mm>59){inp.style.borderColor='var(--red)';return;}
+  const orig=new Date(scheduledTS);
+  const actual=new Date(Date.UTC(orig.getUTCFullYear(),orig.getUTCMonth(),orig.getUTCDate(),hh,mm,0));
+  // Update log entry with new time
+  manualTimes[key]=actual;
+  manualOverrides[key]=true;
+  const diffMin=Math.round((actual-orig)/60000);
+  flightLog=flightLog.filter(e=>e.key!==key);
+  flightLog.push({key,label:item.label,scheduledTime:orig,actualTime:actual,diffMin,manualAt:actual});
+  flightLog.sort((a,b)=>a.actualTime-b.actualTime);
+  window._editOpen=null;
+  renderTL();renderLog();
+}
+
+function closeEdit(){
+  window._editOpen=null;
+  renderTL();
+}
+
+function toggleStdBlockoff(scheduledTS){
+  const key='std|0|blockoff';
+  const now=new Date();
+  const scheduledTime=new Date(scheduledTS);
+  if(manualOverrides[key]===true){
+    delete manualOverrides[key];
+    delete manualTimes[key];
+    flightLog=flightLog.filter(e=>e.key!==key);
+  } else {
+    manualOverrides[key]=true;
+    manualTimes[key]=now;
+    const diffMin=Math.round((now-scheduledTime)/60000);
+    flightLog=flightLog.filter(e=>e.key!==key);
+    flightLog.push({key,label:'STD · Block-off',scheduledTime,actualTime:new Date(now),diffMin,manualAt:new Date(now)});
+    flightLog.sort((a,b)=>a.actualTime-b.actualTime);
+  }
+  renderTL();renderLog();
+}
+
 // Called from onclick — uses index to avoid string-escaping issues in HTML attributes
 function toggleManualIdx(idx,timeDone,scheduledTS){
   const item=window._tlItems&&window._tlItems[idx];
@@ -728,14 +806,11 @@ function renderTL(){
     else if(item.type==='apt')cls+=' apt';
 
     if(hasOverride&&manualOverrides[key]===true){
-      // Manually marked done — was it before or after scheduled time?
       cls+=timeDone?' manual-late':' manual-early';
     } else if(hasOverride&&manualOverrides[key]===false){
-      // Manually marked undone despite time being past
       cls+=' manual-undone';
     } else if(timeDone){
-      // Time passed, no manual action → green
-      cls+=' done';
+      cls+=' overdue';
     } else if(soon){
       cls+=' soon';
     }
@@ -757,7 +832,8 @@ function renderTL(){
       tickTitle='Zeitlich erledigt – tippen um als offen zu markieren';
     }
 
-    html+=`<button class="${cls}" onclick="toggleManualIdx(${i},${timeDone},${t.getTime()})" style="width:100%;text-align:left;cursor:pointer;">
+    const editOpen=window._editOpen===key;
+    html+=`<button class="${cls}" onclick="handleTliClick(event,${i},${timeDone},${t.getTime()})" style="width:100%;text-align:left;cursor:pointer;">
       <div class="tldot"></div>
       <div style="flex:1;min-width:0;">
         <div class="tlname">${item.label}${manuallySet?'<span style="font-size:10px;opacity:.6;margin-left:4px;">(manuell)</span>':''}</div>
@@ -768,17 +844,27 @@ function renderTL(){
         <div class="tldelta">${deltaStr}</div>
       </div>
       <div class="tick-indicator">${tickIcon}</div>
+      <div class="tli-edit${editOpen?' open':''}" onclick="event.stopPropagation()">
+        <input class="tli-edit-inp" id="edit-inp-${i}" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" value="${manualTimes[key]?fmtT(manualTimes[key]).replace('z',''):''}" oninput="fmtETD(this)"/>
+        <button class="tli-edit-save" onclick="saveEditTime(${i},${t.getTime()})">✓</button>
+        <button class="tli-edit-cancel" onclick="closeEdit()">✕</button>
+      </div>
     </button>`;
   }
   const mod=!!etdOvr;
-  html+=`<div class="std-line">
+  const stdKey='std|0|blockoff';
+  const stdDone=manualOverrides[stdKey]===true;
+  const stdLate=stdDone&&new Date()>std;
+  const stdCls='std-line'+(stdDone?(stdLate?' checked':' checked'):new Date()>std?' overdue':'');
+  html+=`<button class="${stdCls}" onclick="toggleStdBlockoff(${std.getTime()})">
     <div class="stddot"></div>
     <div style="flex:1;">
-      <div class="tlname" style="color:var(--blue-dark);font-weight:600;">${mod?'ETD':'STD'} · Block-off</div>
+      <div class="tlname" style="font-weight:600;">${mod?'ETD':'STD'} · Block-off</div>
       <div class="tlsub" style="color:var(--blue);">${fmtDate(std)}</div>
     </div>
-    <div class="tlr"><div class="tlutc" style="color:var(--blue-dark);">${fmtT(std)}${fmtLTs(std)}</div></div>
-  </div>`;
+    <div class="tlr"><div class="tlutc">${fmtT(std)}${fmtLTs(std)}</div></div>
+    <div class="tick-indicator" style="opacity:${stdDone?'1':'.25'};color:${stdDone?'var(--green)':'inherit'}">${stdDone?'✓':'○'}</div>
+  </button>`;
   tl.innerHTML=html;
 }
 function fmtETD(el){
@@ -817,19 +903,135 @@ function resetETD(){
   if(dataMode==='modified')setStatus('cached','ETD zurückgesetzt');
   renderCard();renderTL();
 }
-function prevF(){if(curIdx>0){curIdx--;etdOvr=null;manualOverrides={};flightLog=[];clearETDUI();renderCard();renderTL();renderLog();}}
-function nextF(){if(curIdx<FLIGHTS.length-1){curIdx++;etdOvr=null;manualOverrides={};flightLog=[];clearETDUI();renderCard();renderTL();renderLog();}}
+function prevF(){if(curIdx>0){curIdx--;etdOvr=null;manualOverrides={};manualTimes={};flightLog=[];window._editOpen=null;clearETDUI();renderCard();renderTL();renderLog();}}
+function nextF(){if(curIdx<FLIGHTS.length-1){curIdx++;etdOvr=null;manualOverrides={};manualTimes={};flightLog=[];window._editOpen=null;clearETDUI();renderCard();renderTL();renderLog();}}
 
 // ── Boot ──────────────────────────────────────────────
 setInterval(updateClock,1000);
 setInterval(renderTL,30000);
 updateClock();
 
+// ── Service Worker (offline cache) ───────────────────
+if('serviceWorker' in navigator){
+  const swCode=`
+const CACHE='turnaround-v1';
+const ASSETS=['/'];
+self.addEventListener('install',e=>{
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate',e=>{
+  e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+});
+self.addEventListener('fetch',e=>{
+  e.respondWith(
+    fetch(e.request).then(r=>{
+      if(r&&r.status===200){
+        const clone=r.clone();
+        caches.open(CACHE).then(c=>c.put(e.request,clone));
+      }
+      return r;
+    }).catch(()=>caches.match(e.request).then(r=>r||new Response('Offline',{status:503})))
+  );
+});`;
+  const blob=new Blob([swCode],{type:'application/javascript'});
+  const swUrl=URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl,{scope:'/'}).catch(()=>{});
+}
+
+// ── ICS local cache ───────────────────────────────────
+const LS_ICS_KEY='swiss_ics_cache';
+const LS_ICS_TS='swiss_ics_cache_ts';
+
+function getCachedICS(){
+  try{
+    const data=localStorage.getItem(LS_ICS_KEY);
+    const ts=localStorage.getItem(LS_ICS_TS);
+    return data?{data,ts:ts?new Date(ts):null}:null;
+  }catch(e){return null;}
+}
+function setCachedICS(text){
+  try{
+    localStorage.setItem(LS_ICS_KEY,text);
+    localStorage.setItem(LS_ICS_TS,new Date().toISOString());
+  }catch(e){}
+}
+
+// Patch refreshData to cache successful ICS fetches and use cache offline
+const _origTryLive=tryLive;
+async function tryLiveWithCache(url){
+  try{
+    // Try original live fetch
+    const proxies=[
+      'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
+      'https://corsproxy.io/?'+encodeURIComponent(url),
+      'https://thingproxy.freeboard.io/fetch/'+url,
+    ];
+    for(const p of proxies){
+      try{
+        const ctrl=new AbortController();
+        const t=setTimeout(()=>ctrl.abort(),8000);
+        const r=await fetch(p,{signal:ctrl.signal});
+        clearTimeout(t);
+        if(!r.ok)continue;
+        const text=await r.text();
+        if(!text.includes('BEGIN:VCALENDAR'))continue;
+        const f=parseICS(text);
+        if(f.length===0)continue;
+        FLIGHTS=f;
+        setCachedICS(text); // save for offline use
+        return 'live';
+      }catch(e){}
+    }
+  }catch(e){}
+  // Fall back to local ICS cache
+  const cached=getCachedICS();
+  if(cached&&cached.data){
+    const f=parseICS(cached.data);
+    if(f.length>0){
+      FLIGHTS=f;
+      return 'cached_ics';
+    }
+  }
+  return false;
+}
+
 const saved=getSavedUrl();
 if(saved){
   activeICSUrl=saved;
   hideSetup();
-  refreshData();
+  // Boot with ICS cache immediately, then try live in background
+  const cached=getCachedICS();
+  if(cached&&cached.data){
+    const f=parseICS(cached.data);
+    if(f.length>0){
+      FLIGHTS=f;
+      const tsStr=cached.ts?cached.ts.toLocaleString('de-CH',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'?';
+      setStatus('cached','Lokaler Cache · Stand '+tsStr);
+      curIdx=autoSel(new Date());
+      renderCard();renderTL();renderLog();
+    }
+  } else {
+    useDemoData();
+    setStatus('cached','Demo-Daten · Feed wird geladen…');
+    curIdx=autoSel(new Date());
+    renderCard();renderTL();renderLog();
+  }
+  // Live attempt in background
+  tryLiveWithCache(activeICSUrl).then(result=>{
+    if(result==='live'){
+      setStatus('live','Live · schedule.swiss.com · '+fmtT(new Date())+' UTC');
+      curIdx=autoSel(new Date());
+      renderCard();renderTL();
+    } else if(result==='cached_ics'){
+      const cached=getCachedICS();
+      const tsStr=cached&&cached.ts?cached.ts.toLocaleString('de-CH',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'?';
+      setStatus('cached','⚠ Offline · Lokaler Cache · Stand '+tsStr);
+      curIdx=autoSel(new Date());
+      renderCard();renderTL();
+    } else {
+      setStatus('cached','⚠ Offline · Nur Demo-Daten verfügbar');
+    }
+  });
 } else {
   showSetup();
 }
