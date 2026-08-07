@@ -844,12 +844,14 @@ function renderTL(){
         <div class="tldelta">${deltaStr}</div>
       </div>
       <div class="tick-indicator">${tickIcon}</div>
-      <div class="tli-edit${editOpen?' open':''}" onclick="event.stopPropagation()">
-        <input class="tli-edit-inp" id="edit-inp-${i}" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" value="${manualTimes[key]?fmtT(manualTimes[key]).replace('z',''):''}" oninput="fmtETD(this)"/>
-        <button class="tli-edit-save" onclick="saveEditTime(${i},${t.getTime()})">✓</button>
-        <button class="tli-edit-cancel" onclick="closeEdit()">✕</button>
-      </div>
-    </button>`;
+    </button>
+    ${editOpen?`<div class="tli-edit open" onclick="event.stopPropagation()">
+      <span style="font-size:12px;color:var(--text2);flex-shrink:0;">Ist-Zeit UTC:</span>
+      <input class="tli-edit-inp" id="edit-inp-${i}" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" value="${manualTimes[key]?fmtT(manualTimes[key]).replace('z',''):''}" oninput="fmtETD(this)"/>
+      <button class="tli-edit-save" onclick="saveEditTime(${i},${t.getTime()})">OK</button>
+      <button class="tli-edit-cancel" onclick="closeEdit()">✕</button>
+    </div>`:''}`;
+
   }
   const mod=!!etdOvr;
   const stdKey='std|0|blockoff';
