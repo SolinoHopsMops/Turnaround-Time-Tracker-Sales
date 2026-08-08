@@ -88,10 +88,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
 .etd-badge{font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;display:none;}
 .etd-badge.on{background:var(--amber-bg);color:var(--amber);display:inline-block;}
 .etd-row{display:flex;gap:8px;align-items:center;}
-.etd-inp{flex:1;font-size:18px;font-weight:600;text-align:center;padding:9px 8px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:2px;}
+.etd-inp{width:90px;flex-shrink:0;font-size:18px;font-weight:600;text-align:center;padding:9px 6px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:2px;}
 .etd-inp::placeholder{font-size:14px;font-weight:400;color:var(--text3);letter-spacing:0;}
-.etd-set{padding:9px 16px;font-size:14px;font-weight:600;border:none;border-radius:var(--radius-sm);background:var(--blue);color:#fff;cursor:pointer;}
-.etd-rst{padding:9px 12px;font-size:13px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;}
+.etd-set{flex:1;padding:9px 10px;font-size:14px;font-weight:600;border:none;border-radius:var(--radius-sm);background:var(--blue);color:#fff;cursor:pointer;white-space:nowrap;}
+.etd-rst{padding:9px 10px;font-size:13px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;white-space:nowrap;flex-shrink:0;}
 .etd-hint{font-size:11px;color:var(--text3);margin-top:7px;}
 .etd-hint.warn{color:var(--red);}
 .etd-hint.ok{color:var(--amber);}
@@ -581,14 +581,14 @@ function renderCard(){
 }
 function itemKey(item){return item.type+'|'+item.offset+'|'+item.label;}
 
-// Single tap = toggle, double tap on already-checked = open time edit
+// Single tap: toggle. If already manually checked → open inline time editor
 function handleTliClick(event,idx,timeDone,scheduledTS){
   const item=window._tlItems&&window._tlItems[idx];
   if(!item)return;
   const key=itemKey(item);
-  const alreadyDone=manualOverrides[key]===true;
-  if(alreadyDone){
-    // Already manually checked → open time editor instead of toggling off
+  const alreadyManualDone=manualOverrides[key]===true;
+  if(alreadyManualDone){
+    // Second tap on checked item → open time editor
     window._editOpen=(window._editOpen===key)?null:key;
     renderTL();
     if(window._editOpen){
