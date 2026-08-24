@@ -32,8 +32,6 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:env(safe-area-inset-bottom,20px);}
 .app{max-width:480px;margin:0 auto;padding:16px;}
-
-/* Setup screen */
 .setup-screen{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow-y:auto;}
 .setup-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;width:100%;max-width:440px;}
 .setup-logo{font-size:28px;margin-bottom:12px;text-align:center;}
@@ -41,34 +39,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
 .setup-sub{font-size:13px;color:var(--text2);margin-bottom:22px;line-height:1.6;}
 .setup-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;}
 .setup-inp{width:100%;font-size:13px;padding:11px 12px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);margin-bottom:6px;}
-.setup-inp::placeholder{color:var(--text3);}
 .setup-hint{font-size:11px;color:var(--text3);margin-bottom:16px;line-height:1.5;}
 .setup-btn{width:100%;padding:13px;font-size:15px;font-weight:600;border:none;border-radius:var(--radius-sm);background:var(--blue);color:#fff;cursor:pointer;}
-.setup-btn:active{opacity:.85;}
 .setup-err{font-size:12px;color:var(--red);margin-top:10px;display:none;line-height:1.4;}
 .setup-skip{font-size:12px;color:var(--text3);text-align:center;margin-top:14px;cursor:pointer;text-decoration:underline;}
-
-/* Header */
 .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
 .header-title{font-size:17px;font-weight:600;}
 .header-sub{font-size:12px;color:var(--text2);margin-top:1px;}
 .clock{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.5px;text-align:right;}
 .clock-label{font-size:11px;color:var(--text3);text-align:right;}
-
-/* Status */
 .status-bar{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2);padding:6px 10px;background:var(--surface2);border-radius:var(--radius-sm);margin-bottom:12px;}
-.sdot{width:6px;height:6px;border-radius:50%;background:var(--text3);flex-shrink:0;transition:background .3s;}
+.sdot{width:6px;height:6px;border-radius:50%;background:var(--text3);flex-shrink:0;}
 .sdot.live{background:#22c55e;}
 .sdot.modified{background:#f59e0b;}
 .srefresh{margin-left:auto;padding:2px 8px;font-size:11px;border:.5px solid var(--border2);border-radius:4px;background:transparent;color:var(--text2);cursor:pointer;}
 .sfeed{font-size:10px;color:var(--blue);cursor:pointer;text-decoration:underline;margin-left:6px;white-space:nowrap;}
-
-/* Section label */
 .slabel{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px;}
-
-
-
-/* Flight card */
 .fcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;margin-bottom:8px;}
 .ftitle{font-size:16px;font-weight:600;}
 .fdate{font-size:13px;font-weight:500;color:var(--blue);margin-top:4px;}
@@ -79,9 +65,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
 .badge-etd{background:var(--amber-bg);color:var(--amber);}
 .nav-row{display:flex;gap:8px;margin-bottom:14px;}
 .nav-btn{flex:1;padding:9px;font-size:13px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);color:var(--text2);cursor:pointer;}
-.nav-btn:active{background:var(--surface2);}
-
-/* ETD box */
 .etd-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:14px;}
 .etd-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
 .etd-title{font-size:13px;font-weight:600;}
@@ -90,37 +73,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
 .etd-row{display:flex;gap:8px;align-items:center;}
 .etd-inp{width:90px;flex-shrink:0;font-size:18px;font-weight:600;text-align:center;padding:9px 6px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:2px;}
 .etd-inp::placeholder{font-size:14px;font-weight:400;color:var(--text3);letter-spacing:0;}
-.etd-set{flex:1;padding:9px 10px;font-size:14px;font-weight:600;border:none;border-radius:var(--radius-sm);background:var(--blue);color:#fff;cursor:pointer;white-space:nowrap;}
-.etd-rst{padding:9px 10px;font-size:13px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.etd-set{flex:1;padding:9px 10px;font-size:14px;font-weight:600;border:none;border-radius:var(--radius-sm);background:var(--blue);color:#fff;cursor:pointer;}
+.etd-rst{padding:9px 10px;font-size:13px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;flex-shrink:0;}
 .etd-hint{font-size:11px;color:var(--text3);margin-top:7px;}
 .etd-hint.warn{color:var(--red);}
 .etd-hint.ok{color:var(--amber);}
 .divider{height:1px;background:var(--border);margin:14px 0;}
-
 /* Timeline */
 .tl{display:flex;flex-direction:column;gap:4px;}
 .tli{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);font:inherit;-webkit-appearance:none;width:100%;text-align:left;cursor:pointer;flex-wrap:wrap;}
-/* Overdue: Zeit abgelaufen, nicht manuell bestätigt → Amber */
 .tli.overdue{border-color:var(--amber);background:var(--amber-bg);}
-/* Manuell vor der Zeit → Grün */
 .tli.manual-early{border-color:var(--green);background:var(--green-bg);}
-/* Manuell nach der Zeit → Rot */
 .tli.manual-late{border-color:var(--red);background:var(--red-bg);}
-/* Manuell offen gehalten → Neutral */
 .tli.manual-undone{border-color:var(--border);background:var(--surface);}
-/* Nächster Schritt <5 min → Amber gedimmt */
 .tli.soon{border-color:var(--amber);background:var(--amber-bg);opacity:.55;}
-/* Crew / APT */
 .tli.crew{border-style:dashed;border-color:var(--purple);background:var(--purple-bg);}
 .tli.crew.overdue{border-color:var(--amber);background:var(--amber-bg);}
 .tli.crew.manual-early{border-color:var(--green);background:var(--green-bg);}
 .tli.crew.manual-late{border-color:var(--red);background:var(--red-bg);}
-.tli.crew.manual-undone{border-style:dashed;border-color:var(--border);background:var(--surface);}
 .tli.apt{border-style:dashed;}
 .tli.apt.overdue{border-color:var(--amber);}
 .tli.apt.manual-early{border-color:var(--green);}
 .tli.apt.manual-late{border-color:var(--red);}
-/* Dot */
 .tldot{width:8px;height:8px;border-radius:50%;background:var(--border2);flex-shrink:0;}
 .tli.overdue .tldot,.tli.soon .tldot{background:var(--amber);}
 .tli.manual-early .tldot{background:var(--green);}
@@ -129,7 +103,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
 .tli.crew.overdue .tldot{background:var(--amber);}
 .tli.crew.manual-early .tldot{background:var(--green);}
 .tli.crew.manual-late .tldot{background:var(--red);}
-/* Name */
 .tlname{font-size:13px;line-height:1.3;}
 .tli.overdue .tlname,.tli.soon .tlname{color:var(--amber);}
 .tli.manual-early .tlname{color:var(--green);}
@@ -138,12 +111,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
 .tli.crew.overdue .tlname{color:var(--amber);}
 .tli.crew.manual-early .tlname{color:var(--green);}
 .tli.crew.manual-late .tlname{color:var(--red);}
-/* Sub */
 .tlsub{font-size:11px;color:var(--text3);margin-top:2px;}
 .tli.overdue .tlsub{color:var(--amber);}
 .tli.manual-early .tlsub{color:var(--green);}
 .tli.manual-late .tlsub{color:var(--red2);}
-/* UTC */
 .tlr{text-align:right;flex-shrink:0;}
 .tlutc{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;}
 .tli.overdue .tlutc,.tli.soon .tlutc{color:var(--amber);}
@@ -153,27 +124,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-se
 .tli.crew.overdue .tlutc{color:var(--amber);}
 .tli.crew.manual-early .tlutc{color:var(--green);}
 .tli.crew.manual-late .tlutc{color:var(--red);}
-/* Delta */
 .tldelta{font-size:11px;color:var(--text3);margin-top:2px;font-variant-numeric:tabular-nums;}
 .tli.overdue .tldelta{color:var(--amber);}
 .tli.manual-early .tldelta{color:var(--green);}
 .tli.manual-late .tldelta{color:var(--red2);}
-.tli.soon .tldelta{color:var(--amber);}
-/* Tick indicator */
 .tick-indicator{font-size:16px;flex-shrink:0;margin-left:6px;opacity:.25;}
 .tli.overdue .tick-indicator{color:var(--amber);opacity:.8;}
 .tli.manual-early .tick-indicator{color:var(--green);opacity:1;}
 .tli.manual-late .tick-indicator{color:var(--red);opacity:1;}
-.tli.manual-undone .tick-indicator{opacity:.25;}
 button.tli:active{opacity:.75;transform:scale(.99);}
-/* Inline time edit row — appears inside .tli when open */
 .tli-edit{display:none;width:100%;margin-top:7px;padding-top:7px;border-top:1px solid rgba(0,0,0,.08);gap:6px;align-items:center;}
 .tli-edit.open{display:flex;}
 .tli-edit-inp{flex:1;font-size:15px;font-weight:600;text-align:center;padding:6px 8px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:1px;}
 .tli-edit-save{padding:6px 12px;font-size:13px;font-weight:600;border:none;border-radius:var(--radius-sm);background:var(--blue);color:#fff;cursor:pointer;}
 .tli-edit-cancel{padding:6px 10px;font-size:13px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;}
-/* STD Block-off as button */
-.std-line{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--radius-sm);border:2px solid var(--blue);background:var(--blue-bg);margin:4px 0;width:100%;text-align:left;font:inherit;-webkit-appearance:none;cursor:pointer;flex-wrap:wrap;}
+.std-line{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--radius-sm);border:2px solid var(--blue);background:var(--blue-bg);margin:4px 0;width:100%;text-align:left;font:inherit;-webkit-appearance:none;cursor:pointer;}
 .std-line:active{opacity:.8;}
 .std-line.checked{border-color:var(--green);background:var(--green-bg);}
 .std-line.checked .stddot{background:var(--green);}
@@ -181,7 +146,6 @@ button.tli:active{opacity:.75;transform:scale(.99);}
 .std-line.overdue .stddot{background:var(--amber);}
 .stddot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex-shrink:0;}
 .nofl{padding:24px;text-align:center;color:var(--text2);font-size:14px;}
-/* Protocol log */
 .log-clear-btn{font-size:11px;padding:2px 8px;border:.5px solid var(--border2);border-radius:4px;background:transparent;color:var(--text3);cursor:pointer;}
 .log-empty{font-size:12px;color:var(--text3);text-align:center;padding:12px 0;}
 .log-entry{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:var(--radius-sm);background:var(--surface);border:.5px solid var(--border);margin-bottom:4px;}
@@ -199,27 +163,25 @@ button.tli:active{opacity:.75;transform:scale(.99);}
 .log-delta.late{color:var(--red);}
 .log-delta.early{color:var(--green);}
 .log-delta.ontime{color:var(--green);}
-.log-copy-btn{margin-left:auto;font-size:11px;padding:2px 7px;border:.5px solid var(--border2);border-radius:4px;background:transparent;color:var(--text3);cursor:pointer;flex-shrink:0;}
+.log-copy-btn{margin-top:8px;width:100%;padding:8px;font-size:12px;border:.5px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;}
 </style>
 </head>
 <body>
 
-<!-- SETUP SCREEN -->
 <div class="setup-screen" id="setup-screen" style="display:none;">
   <div class="setup-card">
     <div class="setup-logo">✈️</div>
     <div class="setup-title">Turnaround Tracker</div>
-    <div class="setup-sub">BCSX · Swiss · Captain<br><br>Einmalige Einrichtung: Hinterlege deinen persönlichen Schedule Feed. Der Link wird lokal gespeichert — du musst ihn nie wieder eingeben.</div>
-    <div class="setup-label">Dein Schedule Feed Link</div>
+    <div class="setup-sub">BCSX · Swiss · Captain<br><br>Einmalige Einrichtung: Hinterlege deinen persönlichen Schedule Feed.</div>
+    <div class="setup-label">Schedule Feed Link</div>
     <input class="setup-inp" id="setup-inp" type="url" placeholder="https://schedule.swiss.com/1/2/…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-    <div class="setup-hint">Den Link findest du in der Swiss CrewApp unter Kalender → Feed-URL exportieren.</div>
-    <button class="setup-btn" onclick="saveAndInit()">Speichern & Starten</button>
+    <div class="setup-hint">Den Link findest du in der Swiss CrewApp unter Kalender → Feed-URL.</div>
+    <button class="setup-btn" onclick="saveAndInit()">Speichern &amp; Starten</button>
     <div class="setup-err" id="setup-err"></div>
     <div class="setup-skip" onclick="skipSetup()">Ohne Feed fortfahren (Demo-Modus)</div>
   </div>
 </div>
 
-<!-- MAIN APP -->
 <div class="app" id="main-app" style="display:none;">
   <div class="header">
     <div>
@@ -268,15 +230,17 @@ button.tli:active{opacity:.75;transform:scale(.99);}
     <div class="slabel" style="margin-bottom:0;">Turnaround Protokoll</div>
     <button class="log-clear-btn" onclick="clearLog()">Löschen</button>
   </div>
-  <div id="log-section"><div class="log-empty">Noch keine Einträge — abhaken startet die Aufzeichnung.</div></div>
+  <div id="log-section"><div class="log-empty">Noch keine Einträge — Prozessschritte antippen startet die Aufzeichnung.</div></div>
 </div>
 
 <script>
-const LS_KEY='swiss_ics_url';
-const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
-const MO=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+var LS_KEY='swiss_ics_url';
+var LS_ICS_KEY='swiss_ics_cache';
+var LS_ICS_TS='swiss_ics_cache_ts';
+var WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+var MO=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 
-const PROC=[
+var PROC=[
   {label:'OGT Start',                  offset:-40},
   {label:'Catering abgeschlossen',     offset:-23, homeOnly:true},
   {label:'Cleaning abgeschlossen',     offset:-23},
@@ -285,250 +249,168 @@ const PROC=[
   {label:'Offload fehlender PAX/Bag',  offset:-8},
   {label:'Loadsheet & NOTOC an Bord',  offset:-5},
   {label:'Türen zu / Startup Request', offset:-3},
-  {label:'Pushback-Fzg. verbunden',    offset:-3},
+  {label:'Pushback-Fzg. verbunden',    offset:-3}
 ];
-const CREW_PROC=[
-  {label:'Reporting Time (ZRH)',       offset:-75},
-  {label:'Arriving Security Control',  offset:-55},
-  {label:'Boarding Crew Bus',          offset:-50},
-  {label:'Time at Aeroplane',          offset:-45},
+var CREW_PROC=[
+  {label:'Reporting Time (ZRH)',      offset:-75},
+  {label:'Arriving Security Control', offset:-55},
+  {label:'Boarding Crew Bus',         offset:-50},
+  {label:'Time at Aeroplane',         offset:-45}
 ];
-const APT_RULES={ZRH:{apu:-10,dcl:-30},GVA:{apu:-5,dcl:-15}};
+var APT_RULES={ZRH:{apu:-10,dcl:-30},GVA:{apu:-5,dcl:-15}};
 
-let FLIGHTS=[];
-let dataMode='cached';
-let curIdx=-1;
-let etdOvr=null;
-let activeICSUrl='';
-// manualOverrides: key = item key string, value = true (force done) | false (force undone)
-let manualOverrides={};
-// manualTimes: key → Date of actual completion (for time override)
-let manualTimes={};
-// flightLog: array of log entries for current flight
-let flightLog=[];
-// currently open inline edit key
+var FLIGHTS=[];
+var dataMode='cached';
+var curIdx=-1;
+var etdOvr=null;
+var activeICSUrl='';
+var manualOverrides={};
+var manualTimes={};
+var flightLog=[];
 window._editOpen=null;
+window._tlItems=[];
 
 // ── Parsing ──────────────────────────────────────────
 function parseDT(s){
-  const m=s.match(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z/);
+  var m=s.match(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z/);
   return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6])):null;
 }
 function parseICS(text){
-  const evts=text.split('BEGIN:VEVENT').slice(1);
-  const flights=[];
-  for(const ev of evts){
-    const sum=((ev.match(/SUMMARY:([^\r\n]+)/)||[])[1]||'').replace(/\\,/g,',').trim();
-    const dtstart=((ev.match(/DTSTART:([^\r\n]+)/)||[])[1]||'').trim();
-    const dtend=((ev.match(/DTEND:([^\r\n]+)/)||[])[1]||'').trim();
-    const loc=((ev.match(/LOCATION:([^\r\n]+)/)||[])[1]||'').trim();
+  var evts=text.split('BEGIN:VEVENT').slice(1);
+  var flights=[];
+  for(var i=0;i<evts.length;i++){
+    var ev=evts[i];
+    var sm=ev.match(/SUMMARY:([^\r\n]+)/);
+    var dm=ev.match(/DTSTART:([^\r\n]+)/);
+    var lm=ev.match(/LOCATION:([^\r\n]+)/);
+    var sum=sm?(sm[1].replace(/\\,/g,',').trim()):'';
+    var dtstart=dm?dm[1].trim():'';
+    var loc=lm?lm[1].trim():'';
     if(!sum.match(/^LX\d/))continue;
-    const std=parseDT(dtstart);
+    var std=parseDT(dtstart);
     if(!std)continue;
-    flights.push({summary:sum,std,end:parseDT(dtend),location:loc});
+    flights.push({summary:sum,std:std,location:loc});
   }
-  return flights.sort((a,b)=>a.std-b.std);
+  flights.sort(function(a,b){return a.std-b.std;});
+  return flights;
 }
 
-// ── localStorage ─────────────────────────────────────
-function getSavedUrl(){
-  try{return localStorage.getItem(LS_KEY)||'';}catch(e){return '';}
+// ── Local storage ─────────────────────────────────────
+function getSavedUrl(){try{return localStorage.getItem(LS_KEY)||'';}catch(e){return '';}}
+function saveUrl(url){try{localStorage.setItem(LS_KEY,url);}catch(e){}}
+function getCachedICS(){
+  try{
+    var data=localStorage.getItem(LS_ICS_KEY);
+    var ts=localStorage.getItem(LS_ICS_TS);
+    return data?{data:data,ts:ts?new Date(ts):null}:null;
+  }catch(e){return null;}
 }
-function saveUrl(url){
-  try{localStorage.setItem(LS_KEY,url);}catch(e){}
+function setCachedICS(text){
+  try{localStorage.setItem(LS_ICS_KEY,text);localStorage.setItem(LS_ICS_TS,new Date().toISOString());}catch(e){}
 }
 
-// ── Setup screen ─────────────────────────────────────
+// ── Setup ─────────────────────────────────────────────
 function showSetup(){
   document.getElementById('setup-screen').style.display='flex';
   document.getElementById('main-app').style.display='none';
-  const saved=getSavedUrl();
+  var saved=getSavedUrl();
   if(saved)document.getElementById('setup-inp').value=saved;
 }
 function hideSetup(){
   document.getElementById('setup-screen').style.display='none';
   document.getElementById('main-app').style.display='block';
 }
-async function saveAndInit(){
-  const inp=document.getElementById('setup-inp').value.trim();
-  const err=document.getElementById('setup-err');
+function saveAndInit(){
+  var inp=document.getElementById('setup-inp').value.trim();
+  var err=document.getElementById('setup-err');
   err.style.display='none';
-  if(!inp||!inp.startsWith('http')){
-    err.textContent='⚠ Bitte einen gültigen HTTPS-Link einfügen.';
-    err.style.display='block'; return;
-  }
+  if(!inp||inp.indexOf('http')!==0){err.textContent='⚠ Bitte einen gültigen HTTPS-Link einfügen.';err.style.display='block';return;}
   saveUrl(inp);
   activeICSUrl=inp;
   hideSetup();
-  await refreshData();
+  refreshData();
 }
 function skipSetup(){
   activeICSUrl='';
   hideSetup();
   useDemoData();
   curIdx=autoSel(new Date());
-  renderCard(); renderTL();
+  renderCard();renderTL();renderLog();
 }
 
 // ── Status ────────────────────────────────────────────
 function setStatus(mode,msg){
   dataMode=mode;
   document.getElementById('stxt').textContent=msg;
-  const dot=document.getElementById('sdot');
+  var dot=document.getElementById('sdot');
   dot.className='sdot'+(mode==='live'?' live':mode==='modified'?' modified':'');
 }
 
 // ── Network ───────────────────────────────────────────
-async function tryLive(url){
-  const proxies=[
+function fetchWithTimeout(url,ms){
+  return new Promise(function(resolve,reject){
+    var done=false;
+    var timer=setTimeout(function(){if(!done){done=true;reject(new Error('timeout'));}},ms);
+    fetch(url).then(function(r){if(!done){done=true;clearTimeout(timer);resolve(r);}}).catch(function(e){if(!done){done=true;clearTimeout(timer);reject(e);}});
+  });
+}
+function tryLive(url){
+  var proxies=[
     'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
-    'https://corsproxy.io/?'+encodeURIComponent(url),
-    'https://thingproxy.freeboard.io/fetch/'+url,
+    'https://corsproxy.io/?'+encodeURIComponent(url)
   ];
-  for(const p of proxies){
-    try{
-      const ctrl=new AbortController();
-      const t=setTimeout(()=>ctrl.abort(),8000);
-      const r=await fetch(p,{signal:ctrl.signal});
-      clearTimeout(t);
-      if(!r.ok)continue;
-      const text=await r.text();
-      if(!text.includes('BEGIN:VCALENDAR'))continue;
-      const f=parseICS(text);
-      if(f.length===0)continue;
-      FLIGHTS=f;
-      return true;
-    }catch(e){}
+  var i=0;
+  function tryNext(){
+    if(i>=proxies.length)return Promise.resolve(false);
+    var p=proxies[i++];
+    return fetchWithTimeout(p,8000).then(function(r){
+      if(!r.ok)return tryNext();
+      return r.text().then(function(text){
+        if(!text.includes('BEGIN:VCALENDAR'))return tryNext();
+        var f=parseICS(text);
+        if(f.length===0)return tryNext();
+        FLIGHTS=f;
+        setCachedICS(text);
+        return true;
+      });
+    }).catch(function(){return tryNext();});
   }
-  return false;
+  return tryNext();
 }
 
-async function refreshData(){
-  const btn=document.querySelector('.srefresh');
+function useDemoData(){
+  var ICS='BEGIN:VCALENDAR\nBEGIN:VEVENT\nSUMMARY:LX430 ZRH 0735 LGW 0825 223 [FT]\nDTSTART:20260807T053500Z\nLOCATION:ZRH\nEND:VEVENT\nBEGIN:VEVENT\nSUMMARY:LX431 LGW 0925 ZRH 1205 223 [FT]\nDTSTART:20260807T082500Z\nLOCATION:LGW\nEND:VEVENT\nBEGIN:VEVENT\nSUMMARY:LX1880 ZRH 1150 CLJ 1450 221 [CM]\nDTSTART:20260809T095000Z\nLOCATION:ZRH\nEND:VEVENT\nBEGIN:VEVENT\nSUMMARY:LX528 GVA 1905 NCE 2010 223 [CM]\nDTSTART:20260810T170500Z\nLOCATION:GVA\nEND:VEVENT\nBEGIN:VEVENT\nSUMMARY:LX976 ZRH 0810 BER 0935 223 [CM]\nDTSTART:20260824T061000Z\nLOCATION:ZRH\nEND:VEVENT\nEND:VCALENDAR';
+  FLIGHTS=parseICS(ICS);
+}
+
+function refreshData(){
+  var btn=document.querySelector('.srefresh');
   if(btn){btn.textContent='…';btn.disabled=true;}
   setStatus('loading','Verbinde…');
-  let live=false;
-  if(activeICSUrl){
-    try{live=await tryLive(activeICSUrl);}catch(e){}
-  }
-  if(live){
-    setStatus('live','Live · '+fmtT(new Date())+' UTC');
-  } else if(activeICSUrl){
-    useDemoData();
-    setStatus('cached','⚠ Kein Live-Zugriff · Gespeicherte Daten');
-  } else {
-    useDemoData();
-    setStatus('cached','Demo-Modus · Kein Feed hinterlegt');
-  }
-  if(btn){btn.textContent='↻ Neu laden';btn.disabled=false;}
-  etdOvr=null; clearETDUI();
-  curIdx=autoSel(new Date());
-  renderCard(); renderTL();
-}
-
-// Demo/fallback data (Saschas feed, als Referenz)
-function useDemoData(){
-  const ICS=`BEGIN:VCALENDAR
-BEGIN:VEVENT
-SUMMARY:LX430 ZRH 0735 LGW 0825 223 [FT]
-DTSTART:20260807T053500Z
-DTEND:20260807T072500Z
-LOCATION:ZRH
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX431 LGW 0925 ZRH 1205 223 [FT]
-DTSTART:20260807T082500Z
-DTEND:20260807T100500Z
-LOCATION:LGW
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX1168 ZRH 1325 STR 1410 223 [FT]
-DTSTART:20260807T112500Z
-DTEND:20260807T121000Z
-LOCATION:ZRH
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX1169 STR 1500 ZRH 1545 223 [FT]
-DTSTART:20260807T130000Z
-DTEND:20260807T134500Z
-LOCATION:STR
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX1880 ZRH 1150 CLJ 1450 221 [CM]
-DTSTART:20260809T095000Z
-DTEND:20260809T115000Z
-LOCATION:ZRH
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX1881 CLJ 1535 ZRH 1645 221 [CM]
-DTSTART:20260809T123500Z
-DTEND:20260809T144500Z
-LOCATION:CLJ
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX528 GVA 1905 NCE 2010 223 [CM]
-DTSTART:20260810T170500Z
-DTEND:20260810T181000Z
-LOCATION:GVA
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX529 NCE 2055 GVA 2155 223 [CM]
-DTSTART:20260810T185500Z
-DTEND:20260810T195500Z
-LOCATION:NCE
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX2078 GVA 1225 OPO 1345 223 [CM]
-DTSTART:20260811T102500Z
-DTEND:20260811T124500Z
-LOCATION:GVA
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX1418 ZRH 1730 BEG 1915 223 [CM]
-DTSTART:20260812T153000Z
-DTEND:20260812T171500Z
-LOCATION:ZRH
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX390 ZRH 0715 MAN 0815 223 [CM]
-DTSTART:20260821T051500Z
-DTEND:20260821T071500Z
-LOCATION:ZRH
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX2368 GVA 0640 AYT 1120 223 [CM]
-DTSTART:20260822T044000Z
-DTEND:20260822T082000Z
-LOCATION:GVA
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX976 ZRH 0810 BER 0935 223 [CM]
-DTSTART:20260824T061000Z
-DTEND:20260824T073500Z
-LOCATION:ZRH
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX918 ZRH 1735 DRS 1855 223 [CM]
-DTSTART:20260828T153500Z
-DTEND:20260828T165500Z
-LOCATION:ZRH
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:LX978 ZRH 1830 BER 1955 223 [CM]
-DTSTART:20260830T163000Z
-DTEND:20260830T175500Z
-LOCATION:ZRH
-END:VEVENT
-END:VCALENDAR`;
-  FLIGHTS=parseICS(ICS);
+  function done(){if(btn){btn.textContent='↻ Neu laden';btn.disabled=false;}}
+  if(!activeICSUrl){useDemoData();setStatus('cached','Demo-Modus');done();curIdx=autoSel(new Date());renderCard();renderTL();return;}
+  tryLive(activeICSUrl).then(function(live){
+    if(live){
+      setStatus('live','Live · '+fmtT(new Date())+' UTC');
+    } else {
+      var c=getCachedICS();
+      if(c&&c.data){var f=parseICS(c.data);if(f.length>0){FLIGHTS=f;setStatus('cached','⚠ Offline · Lokaler Cache');}else{useDemoData();setStatus('cached','⚠ Kein Zugriff · Demo-Daten');}}
+      else{useDemoData();setStatus('cached','⚠ Kein Zugriff · Demo-Daten');}
+    }
+    done();
+    etdOvr=null;manualOverrides={};manualTimes={};flightLog=[];window._editOpen=null;
+    clearETDUI();
+    curIdx=autoSel(new Date());
+    renderCard();renderTL();renderLog();
+  });
 }
 
 // ── Helpers ───────────────────────────────────────────
 function autoSel(now){
-  let best=-1;
-  for(let i=0;i<FLIGHTS.length;i++){
-    const ogt=addMin(FLIGHTS[i].std,-40);
-    const after=addMin(FLIGHTS[i].std,15);
+  var best=-1;
+  for(var i=0;i<FLIGHTS.length;i++){
+    var ogt=addMin(FLIGHTS[i].std,-40);
+    var after=addMin(FLIGHTS[i].std,15);
     if(now>=ogt&&now<=after){best=i;break;}
     if(now<FLIGHTS[i].std){best=i;break;}
   }
@@ -537,64 +419,53 @@ function autoSel(now){
 function utcDateStr(d){return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate();}
 function isFirstLegOfDay(idx){
   if(idx<0||idx>=FLIGHTS.length)return false;
-  const fDay=utcDateStr(FLIGHTS[idx].std);
-  for(let i=0;i<idx;i++){
-    if(FLIGHTS[i].summary.match(/^LX\d/)&&utcDateStr(FLIGHTS[i].std)===fDay)return false;
-  }
+  var fDay=utcDateStr(FLIGHTS[idx].std);
+  for(var i=0;i<idx;i++){if(FLIGHTS[i].summary.match(/^LX\d/)&&utcDateStr(FLIGHTS[i].std)===fDay)return false;}
   return true;
 }
 function addMin(d,m){return new Date(d.getTime()+m*60000);}
 function dMin(d,now){return Math.round((d-now)/60000);}
-function fmtT(d){return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')+'z';}
-function fmtLT(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
-function fmtLTs(d){return '<span style="font-size:10px;opacity:.6;font-weight:400;letter-spacing:0;margin-left:3px;">'+fmtLT(d)+'</span>';}
+function fmtT(d){return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+'z';}
+function fmtLT(d){return pad(d.getHours())+':'+pad(d.getMinutes());}
+function fmtLTs(d){return '<span style="font-size:10px;opacity:.6;font-weight:400;margin-left:3px;">'+fmtLT(d)+'</span>';}
 function fmtDate(d){return WD[d.getUTCDay()]+', '+d.getUTCDate()+'. '+MO[d.getUTCMonth()]+' '+d.getUTCFullYear();}
-function fmtShort(d){return String(d.getUTCDate()).padStart(2,'0')+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.';}
-function effSTD(){
-  if(curIdx<0||curIdx>=FLIGHTS.length)return null;
-  return etdOvr||FLIGHTS[curIdx].std;
-}
-
-// ── UI ────────────────────────────────────────────────
-
-function updateClock(){
-  const n=new Date();
-  document.getElementById('clock').textContent=
-    String(n.getUTCHours()).padStart(2,'0')+':'+
-    String(n.getUTCMinutes()).padStart(2,'0')+':'+
-    String(n.getUTCSeconds()).padStart(2,'0');
-}
-function renderCard(){
-  const el=document.getElementById('fcard');
-  if(curIdx<0||curIdx>=FLIGHTS.length){el.innerHTML='<div class="nofl">Kein Flug gefunden</div>';return;}
-  const f=FLIGHTS[curIdx];
-  const p=f.summary.split(' ');
-  const std=effSTD();
-  const mod=!!etdOvr;
-  const firstZRH=isFirstLegOfDay(curIdx)&&f.location==='ZRH';
-  el.innerHTML=`
-    <div class="ftitle">${p[0]}&nbsp;&nbsp;${p[1]} → ${p[3]}${mod?'<span class="badge badge-etd">ETD geändert</span>':''}</div>
-    <div class="fdate">📅 ${fmtDate(std)}</div>
-    <div class="fmeta">${f.location}&nbsp;·&nbsp;Flug ${curIdx+1} / ${FLIGHTS.length}${firstZRH?'&nbsp;·&nbsp;<span style="color:var(--purple);font-weight:600;">Erstes Leg · ZRH</span>':''}</div>
-    <div class="fstd">${mod?'ETD':'STD'}&nbsp;${fmtT(std)}${fmtLTs(std)}&nbsp;<small>( orig. STD ${fmtT(f.std)} · LT ${p[2]} )</small></div>
-  `;
-}
+function fmtShort(d){return pad(d.getUTCDate())+'.'+pad(d.getUTCMonth()+1)+'.';}
+function pad(n){return String(n).padStart(2,'0');}
+function effSTD(){if(curIdx<0||curIdx>=FLIGHTS.length)return null;return etdOvr||FLIGHTS[curIdx].std;}
 function itemKey(item){return item.type+'|'+item.offset+'|'+item.label;}
 
-function handleTliClick(event,idx,timeDone,scheduledTS){
-  const item=window._tlItems&&window._tlItems[idx];
+// ── Clock ─────────────────────────────────────────────
+function updateClock(){
+  document.getElementById('clock').textContent=pad(new Date().getUTCHours())+':'+pad(new Date().getUTCMinutes())+':'+pad(new Date().getUTCSeconds());
+}
+
+// ── Render card ───────────────────────────────────────
+function renderCard(){
+  var el=document.getElementById('fcard');
+  if(curIdx<0||curIdx>=FLIGHTS.length){el.innerHTML='<div class="nofl">Kein Flug gefunden</div>';return;}
+  var f=FLIGHTS[curIdx];
+  var p=f.summary.split(' ');
+  var std=effSTD();
+  var mod=!!etdOvr;
+  var firstZRH=isFirstLegOfDay(curIdx)&&f.location==='ZRH';
+  var html='<div class="ftitle">'+p[0]+'&nbsp;&nbsp;'+p[1]+' → '+p[3]+(mod?'<span class="badge badge-etd">ETD geändert</span>':'')+'</div>';
+  html+='<div class="fdate">📅 '+fmtDate(std)+'</div>';
+  html+='<div class="fmeta">'+f.location+'&nbsp;·&nbsp;Flug '+(curIdx+1)+' / '+FLIGHTS.length+(firstZRH?'&nbsp;·&nbsp;<span style="color:var(--purple);font-weight:600;">Erstes Leg · ZRH</span>':'')+'</div>';
+  html+='<div class="fstd">'+(mod?'ETD':'STD')+'&nbsp;'+fmtT(std)+fmtLTs(std)+'&nbsp;<small>( orig. STD '+fmtT(f.std)+' · LT '+p[2]+' )</small></div>';
+  el.innerHTML=html;
+}
+
+// ── Toggle / Log ──────────────────────────────────────
+function handleTliClick(idx,timeDone,scheduledTS){
+  var item=window._tlItems[idx];
   if(!item)return;
-  const key=itemKey(item);
-  const alreadyManualDone=manualOverrides[key]===true;
-  if(alreadyManualDone){
-    // Second tap on manually checked → open time editor to adjust
+  var key=itemKey(item);
+  var alreadyDone=manualOverrides[key]===true;
+  if(alreadyDone){
     window._editOpen=(window._editOpen===key)?null:key;
     renderTL();
     if(window._editOpen){
-      setTimeout(()=>{
-        const inp=document.getElementById('edit-inp-'+idx);
-        if(inp){inp.focus();inp.select();}
-      },50);
+      setTimeout(function(){var inp=document.getElementById('edit-inp-'+idx);if(inp){inp.focus();}},50);
     }
   } else {
     window._editOpen=null;
@@ -602,433 +473,284 @@ function handleTliClick(event,idx,timeDone,scheduledTS){
   }
 }
 
-function saveEditTime(idx,scheduledTS){
-  const item=window._tlItems&&window._tlItems[idx];
-  if(!item)return;
-  const key=itemKey(item);
-  const inp=document.getElementById('edit-inp-'+idx);
-  if(!inp)return;
-  const val=inp.value.trim();
-  const m=val.match(/^(\d{1,2}):(\d{2})$/);
-  if(!m){inp.style.borderColor='var(--red)';return;}
-  const hh=parseInt(m[1],10),mm=parseInt(m[2],10);
-  if(hh>23||mm>59){inp.style.borderColor='var(--red)';return;}
-  const orig=new Date(scheduledTS);
-  const actual=new Date(Date.UTC(orig.getUTCFullYear(),orig.getUTCMonth(),orig.getUTCDate(),hh,mm,0));
-  // Update log entry with new time
-  manualTimes[key]=actual;
-  manualOverrides[key]=true;
-  const diffMin=Math.round((actual-orig)/60000);
-  flightLog=flightLog.filter(e=>e.key!==key);
-  flightLog.push({key,label:item.label,scheduledTime:orig,actualTime:actual,diffMin,manualAt:actual});
-  flightLog.sort((a,b)=>a.actualTime-b.actualTime);
-  window._editOpen=null;
+function toggleManual(key,timeDone,label,scheduledTS){
+  var now=new Date();
+  var scheduledTime=new Date(scheduledTS);
+  if(manualOverrides[key]===true){
+    delete manualOverrides[key];
+    delete manualTimes[key];
+    flightLog=flightLog.filter(function(e){return e.key!==key;});
+  } else if(manualOverrides[key]===false){
+    delete manualOverrides[key];
+    delete manualTimes[key];
+    flightLog=flightLog.filter(function(e){return e.key!==key;});
+  } else if(timeDone){
+    manualOverrides[key]=false;
+    flightLog=flightLog.filter(function(e){return e.key!==key;});
+  } else {
+    manualOverrides[key]=true;
+    manualTimes[key]=new Date(now);
+    var diffMin=Math.round((now-scheduledTime)/60000);
+    flightLog=flightLog.filter(function(e){return e.key!==key;});
+    flightLog.push({key:key,label:label,scheduledTime:scheduledTime,actualTime:new Date(now),diffMin:diffMin});
+    flightLog.sort(function(a,b){return a.actualTime-b.actualTime;});
+  }
   renderTL();renderLog();
-}
-
-function closeEdit(){
-  window._editOpen=null;
-  renderTL();
 }
 
 function toggleStdBlockoff(scheduledTS){
-  const key='std|0|blockoff';
-  const now=new Date();
-  const scheduledTime=new Date(scheduledTS);
+  var key='std|0|blockoff';
+  var now=new Date();
+  var scheduledTime=new Date(scheduledTS);
   if(manualOverrides[key]===true){
-    delete manualOverrides[key];
-    delete manualTimes[key];
-    flightLog=flightLog.filter(e=>e.key!==key);
+    delete manualOverrides[key];delete manualTimes[key];
+    flightLog=flightLog.filter(function(e){return e.key!==key;});
   } else {
     manualOverrides[key]=true;
-    manualTimes[key]=now;
-    const diffMin=Math.round((now-scheduledTime)/60000);
-    flightLog=flightLog.filter(e=>e.key!==key);
-    flightLog.push({key,label:'STD · Block-off',scheduledTime,actualTime:new Date(now),diffMin,manualAt:new Date(now)});
-    flightLog.sort((a,b)=>a.actualTime-b.actualTime);
+    manualTimes[key]=new Date(now);
+    var diffMin=Math.round((now-scheduledTime)/60000);
+    flightLog=flightLog.filter(function(e){return e.key!==key;});
+    flightLog.push({key:key,label:'STD · Block-off',scheduledTime:scheduledTime,actualTime:new Date(now),diffMin:diffMin});
+    flightLog.sort(function(a,b){return a.actualTime-b.actualTime;});
   }
   renderTL();renderLog();
 }
 
-function toggleManualIdx(idx,timeDone,scheduledTS){
-  const item=window._tlItems&&window._tlItems[idx];
+function saveEditTime(idx,scheduledTS){
+  var item=window._tlItems[idx];
   if(!item)return;
-  toggleManual(itemKey(item),timeDone,item.label,scheduledTS);
+  var key=itemKey(item);
+  var inp=document.getElementById('edit-inp-'+idx);
+  if(!inp)return;
+  var val=inp.value.trim();
+  var m=val.match(/^(\d{1,2}):(\d{2})$/);
+  if(!m){inp.style.borderColor='var(--red)';return;}
+  var hh=parseInt(m[1],10),mm=parseInt(m[2],10);
+  if(hh>23||mm>59){inp.style.borderColor='var(--red)';return;}
+  var orig=new Date(scheduledTS);
+  var actual=new Date(Date.UTC(orig.getUTCFullYear(),orig.getUTCMonth(),orig.getUTCDate(),hh,mm,0));
+  manualTimes[key]=actual;
+  manualOverrides[key]=true;
+  var diffMin=Math.round((actual-orig)/60000);
+  flightLog=flightLog.filter(function(e){return e.key!==key;});
+  flightLog.push({key:key,label:item.label,scheduledTime:orig,actualTime:actual,diffMin:diffMin});
+  flightLog.sort(function(a,b){return a.actualTime-b.actualTime;});
+  window._editOpen=null;
+  renderTL();renderLog();
 }
 
-function toggleManual(key,timeDone,label,scheduledTS){
-  const now=new Date();
-  const scheduledTime=new Date(scheduledTS);
+function closeEdit(){window._editOpen=null;renderTL();}
 
-  if(manualOverrides[key]===true){
-    // Already manually checked → uncheck, remove log entry
-    delete manualOverrides[key];
-    delete manualTimes[key];
-    flightLog=flightLog.filter(e=>e.key!==key);
-  } else if(manualOverrides[key]===false){
-    // Was manually forced undone → revert to time-based, remove log entry
-    delete manualOverrides[key];
-    delete manualTimes[key];
-    flightLog=flightLog.filter(e=>e.key!==key);
-  } else if(timeDone){
-    // Time already past, no override yet → tap forces it open (manual-undone)
-    manualOverrides[key]=false;
-    flightLog=flightLog.filter(e=>e.key!==key);
-  } else {
-    // Not yet done → mark as done NOW, log the timestamp
-    manualOverrides[key]=true;
-    manualTimes[key]=new Date(now);
-    const diffMin=Math.round((now-scheduledTime)/60000);
-    flightLog=flightLog.filter(e=>e.key!==key);
-    flightLog.push({
-      key, label, scheduledTime,
-      actualTime:new Date(now),
-      diffMin,
-    });
-    flightLog.sort((a,b)=>a.actualTime-b.actualTime);
+// ── Render Timeline ───────────────────────────────────
+function renderTL(){
+  var tl=document.getElementById('tl');
+  var std=effSTD();
+  if(!std){tl.innerHTML='<div class="nofl">Kein Flug ausgewählt</div>';return;}
+  var now=new Date();
+  var stdDs=fmtShort(std);
+  var f=FLIGHTS[curIdx];
+  var isHome=(f.location==='ZRH'||f.location==='GVA');
+  var firstZRH=isFirstLegOfDay(curIdx)&&f.location==='ZRH';
+  var items=[];
+  if(firstZRH){for(var c=0;c<CREW_PROC.length;c++)items.push({label:CREW_PROC[c].label,offset:CREW_PROC[c].offset,type:'crew'});}
+  if(isHome&&APT_RULES[f.location]){
+    var r=APT_RULES[f.location];
+    items.push({label:'APU Start ('+f.location+')',offset:r.apu,type:'apt'});
+    items.push({label:'DCL Request ('+f.location+')',offset:r.dcl,type:'apt'});
   }
-  renderTL();
-  renderLog();
+  for(var p=0;p<PROC.length;p++){
+    if(PROC[p].homeOnly&&!isHome)continue;
+    items.push({label:PROC[p].label,offset:PROC[p].offset,type:'proc'});
+  }
+  items.sort(function(a,b){return a.offset-b.offset;});
+  window._tlItems=items;
+
+  var html='';
+  for(var i=0;i<items.length;i++){
+    var item=items[i];
+    var t=addMin(std,item.offset);
+    var dm=dMin(t,now);
+    var timeDone=now>t;
+    var soon=!timeDone&&dm<=5;
+    var key=itemKey(item);
+    var hasOvr=manualOverrides.hasOwnProperty(key);
+    var manuallySet=hasOvr;
+    var actualTime=manualTimes[key]||null;
+    var showActual=actualTime&&manualOverrides[key]===true;
+
+    var cls='tli';
+    if(item.type==='crew')cls+=' crew';
+    else if(item.type==='apt')cls+=' apt';
+    if(hasOvr&&manualOverrides[key]===true){cls+=timeDone?' manual-late':' manual-early';}
+    else if(hasOvr&&manualOverrides[key]===false){cls+=' manual-undone';}
+    else if(timeDone){cls+=' overdue';}
+    else if(soon){cls+=' soon';}
+
+    var tds=fmtShort(t);
+    var showDate=tds!==stdDs;
+    var deltaStr=timeDone?('vor '+Math.abs(dm)+' min'):(dm===0?'jetzt':('in '+dm+' min'));
+    var tickIcon='○';
+    if(hasOvr&&manualOverrides[key]===true){tickIcon='✓';}
+    else if(hasOvr&&manualOverrides[key]===false){tickIcon='↺';}
+    else if(timeDone){tickIcon='✓';}
+
+    var editOpen=window._editOpen===key;
+    var utcDisplay=showDate?('<span style="font-size:10px;opacity:.6;">'+tds+'&nbsp;</span>'):'';
+    utcDisplay+=showActual?(fmtT(actualTime)+fmtLTs(actualTime)):(fmtT(t)+fmtLTs(t));
+    var deltaDisplay=showActual?('<span style="font-size:10px;opacity:.6;text-decoration:line-through;">Soll: '+fmtT(t)+'z</span>'):deltaStr;
+
+    html+='<button class="'+cls+'" onclick="handleTliClick('+i+','+timeDone+','+t.getTime()+')" style="width:100%;text-align:left;">';
+    html+='<div class="tldot"></div>';
+    html+='<div style="flex:1;min-width:0;">';
+    html+='<div class="tlname">'+item.label+(manuallySet?'<span style="font-size:10px;opacity:.6;margin-left:4px;">(manuell)</span>':'')+'</div>';
+    html+='<div class="tlsub">STD '+(item.offset>=0?'+':'')+item.offset+' min</div>';
+    html+='</div>';
+    html+='<div class="tlr"><div class="tlutc">'+utcDisplay+'</div><div class="tldelta">'+deltaDisplay+'</div></div>';
+    html+='<div class="tick-indicator">'+tickIcon+'</div>';
+    html+='</button>';
+    if(editOpen){
+      var actVal=actualTime?fmtT(actualTime).replace('z',''):'';
+      html+='<div class="tli-edit open" onclick="event.stopPropagation()">';
+      html+='<span style="font-size:12px;color:var(--text2);flex-shrink:0;">Ist-Zeit UTC:</span>';
+      html+='<input class="tli-edit-inp" id="edit-inp-'+i+'" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" value="'+actVal+'" oninput="fmtETD(this)"/>';
+      html+='<button class="tli-edit-save" onclick="saveEditTime('+i+','+t.getTime()+')">OK</button>';
+      html+='<button class="tli-edit-cancel" onclick="closeEdit()">✕</button>';
+      html+='</div>';
+    }
+  }
+
+  var mod=!!etdOvr;
+  var stdKey='std|0|blockoff';
+  var stdDone=manualOverrides[stdKey]===true;
+  var stdCls='std-line'+(stdDone?' checked':(new Date()>std?' overdue':''));
+  html+='<button class="'+stdCls+'" onclick="toggleStdBlockoff('+std.getTime()+')">';
+  html+='<div class="stddot"></div>';
+  html+='<div style="flex:1;"><div class="tlname" style="font-weight:600;">'+(mod?'ETD':'STD')+' · Block-off</div>';
+  html+='<div class="tlsub" style="color:var(--blue);">'+fmtDate(std)+'</div></div>';
+  html+='<div class="tlr"><div class="tlutc">'+fmtT(std)+fmtLTs(std)+'</div></div>';
+  html+='<div class="tick-indicator" style="opacity:'+(stdDone?'1':'.25')+';color:'+(stdDone?'var(--green)':'inherit')+'">'+(stdDone?'✓':'○')+'</div>';
+  html+='</button>';
+  tl.innerHTML=html;
 }
 
+// ── Render Log ────────────────────────────────────────
 function renderLog(){
-  const el=document.getElementById('log-section');
+  var el=document.getElementById('log-section');
   if(!el)return;
-  if(flightLog.length===0){
-    el.innerHTML='<div class="log-empty">Noch keine Einträge — Prozessschritte antippen startet die Aufzeichnung.</div>';
-    return;
+  if(flightLog.length===0){el.innerHTML='<div class="log-empty">Noch keine Einträge — Prozessschritte antippen startet die Aufzeichnung.</div>';return;}
+  var html='';
+  for(var i=0;i<flightLog.length;i++){
+    var e=flightLog[i];
+    var late=e.diffMin>0,early=e.diffMin<0,ontime=e.diffMin===0;
+    var cls='log-entry'+(late?' late':early?' early':'');
+    var absDiff=Math.abs(e.diffMin);
+    var sign=late?'+':early?'−':'';
+    var diffStr=ontime?'± 0 min':(sign+absDiff+' min '+(late?'zu spät':'früher'));
+    var diffCls=late?'late':early?'early':'ontime';
+    html+='<div class="'+cls+'">';
+    html+='<div class="log-dot"></div>';
+    html+='<div style="flex:1;min-width:0;">';
+    html+='<div class="log-name">'+e.label+'</div>';
+    html+='<div class="log-meta">Soll&nbsp;<strong>'+fmtT(e.scheduledTime)+'</strong>&nbsp;→&nbsp;Ist&nbsp;<strong>'+fmtT(e.actualTime)+'</strong>'+fmtLTs(e.actualTime)+'&nbsp;<span class="log-delta '+diffCls+'">'+diffStr+'</span></div>';
+    html+='</div></div>';
   }
-  const f=curIdx>=0?FLIGHTS[curIdx]:null;
-  const flightId=f?f.summary:'';
-
-  let html='';
-  for(const e of flightLog){
-    const late=e.diffMin>0;
-    const early=e.diffMin<0;
-    const ontime=e.diffMin===0;
-    const cls='log-entry'+(late?' late':early?' early':'');
-    const absDiff=Math.abs(e.diffMin);
-    const sign=late?'+':early?'−':'';
-    const diffStr=ontime?'± 0 min pünktlich':sign+absDiff+' min '+(late?'zu spät':'früher');
-    const diffCls=late?'late':early?'early':'ontime';
-    html+=`<div class="${cls}">
-      <div class="log-dot"></div>
-      <div style="flex:1;min-width:0;">
-        <div class="log-name">${e.label}</div>
-        <div class="log-meta">
-          Soll&nbsp;<strong>${fmtT(e.scheduledTime)}</strong>&nbsp;→&nbsp;Ist&nbsp;<strong>${fmtT(e.actualTime)}</strong>${fmtLTs(e.actualTime)}
-          &nbsp;<span class="log-delta ${diffCls}">${diffStr}</span>
-        </div>
-      </div>
-    </div>`;
-  }
-  html+=`<button class="log-copy-btn" style="margin-top:8px;width:100%;padding:8px;" onclick="copyLog()">📋 Report kopieren</button>`;
+  html+='<button class="log-copy-btn" onclick="copyLog()">📋 Report kopieren</button>';
   el.innerHTML=html;
 }
 
 function copyLog(){
   if(!flightLog.length)return;
-  const f=curIdx>=0?FLIGHTS[curIdx]:null;
-  const flightId=f?f.summary:'';
-  let text=`Turnaround Protokoll\n${flightId}\n${'─'.repeat(30)}\n`;
-  for(const e of flightLog){
-    const late=e.diffMin>0,early=e.diffMin<0;
-    const diffStr=e.diffMin===0?'±0':late?'+'+e.diffMin+' min':e.diffMin+' min';
-    text+=`${e.label}\n  Soll: ${fmtT(e.scheduledTime)}z  |  Ist: ${fmtT(e.actualTime)}z  |  ${diffStr}\n`;
+  var f=curIdx>=0?FLIGHTS[curIdx]:null;
+  var text='Turnaround Protokoll\n'+(f?f.summary:'')+'\n------------------------------\n';
+  for(var i=0;i<flightLog.length;i++){
+    var e=flightLog[i];
+    var diffStr=e.diffMin===0?'±0':(e.diffMin>0?'+':'')+e.diffMin+' min';
+    text+=e.label+'\n  Soll: '+fmtT(e.scheduledTime)+'  |  Ist: '+fmtT(e.actualTime)+'  |  '+diffStr+'\n';
   }
-  navigator.clipboard.writeText(text).then(()=>{
-    const btn=document.querySelector('.log-copy-btn');
-    if(btn){btn.textContent='✓ Kopiert';setTimeout(()=>btn.textContent='📋 Report kopieren',2000);}
-  }).catch(()=>{
-    alert(text);
-  });
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(function(){
+      var btn=document.querySelector('.log-copy-btn');
+      if(btn){btn.textContent='✓ Kopiert';setTimeout(function(){btn.textContent='📋 Report kopieren';},2000);}
+    }).catch(function(){alert(text);});
+  } else {alert(text);}
 }
 
-function clearLog(){
-  flightLog=[];
-  renderLog();
-}
+function clearLog(){flightLog=[];renderLog();}
 
-function renderTL(){
-  const tl=document.getElementById('tl');
-  const std=effSTD();
-  if(!std){tl.innerHTML='<div class="nofl">Kein Flug ausgewählt</div>';return;}
-  const now=new Date();
-  const stdDs=fmtShort(std);
-  const f=FLIGHTS[curIdx];
-  const isHome=['ZRH','GVA'].includes(f.location);
-  const firstZRH=isFirstLegOfDay(curIdx)&&f.location==='ZRH';
-
-  let items=[];
-  // Crew steps: first ZRH leg only
-  if(firstZRH){
-    CREW_PROC.forEach(p=>items.push({label:p.label,offset:p.offset,type:'crew'}));
-  }
-  // APU/DCL: automatic when location is ZRH or GVA
-  if(isHome&&APT_RULES[f.location]){
-    const r=APT_RULES[f.location];
-    items.push({label:'APU Start ('+f.location+')',offset:r.apu,type:'apt'});
-    items.push({label:'DCL Request ('+f.location+')',offset:r.dcl,type:'apt'});
-  }
-  // Ground processes
-  PROC.forEach(p=>{
-    if(p.homeOnly&&!isHome)return;
-    items.push({label:p.label,offset:p.offset,type:'proc'});
-  });
-  items.sort((a,b)=>a.offset-b.offset);
-
-  // Store items globally so tick buttons can reference by index (avoids JSON/quote issues in onclick)
-  window._tlItems=items;
-
-  let html='';
-  for(let i=0;i<items.length;i++){
-    const item=items[i];
-    const t=addMin(std,item.offset);
-    const dm=dMin(t,now);
-    const timeDone=now>t;
-    const soon=!timeDone&&dm<=5;
-    const key=itemKey(item);
-    const hasOverride=manualOverrides.hasOwnProperty(key);
-    const effectiveDone=hasOverride?manualOverrides[key]:timeDone;
-    const manuallySet=hasOverride;
-
-    let cls='tli';
-    if(item.type==='crew')cls+=' crew';
-    else if(item.type==='apt')cls+=' apt';
-
-    if(hasOverride&&manualOverrides[key]===true){
-      cls+=timeDone?' manual-late':' manual-early';
-    } else if(hasOverride&&manualOverrides[key]===false){
-      cls+=' manual-undone';
-    } else if(timeDone){
-      cls+=' overdue';
-    } else if(soon){
-      cls+=' soon';
-    }
-
-    const tds=fmtShort(t);
-    const showDate=tds!==stdDs;
-    const deltaStr=timeDone?'vor '+Math.abs(dm)+' min':dm===0?'jetzt':'in '+dm+' min';
-
-    let tickIcon='○';
-    let tickTitle='Als erledigt markieren';
-    if(hasOverride&&manualOverrides[key]===true){
-      tickIcon='✓';
-      tickTitle=timeDone?'Zu spät abgehakt – tippen zum Aufheben':'Früh abgehakt – tippen zum Aufheben';
-    } else if(hasOverride&&manualOverrides[key]===false){
-      tickIcon='↺';
-      tickTitle='Manuell offen gehalten – tippen zum Aufheben';
-    } else if(timeDone){
-      tickIcon='✓';
-      tickTitle='Zeitlich erledigt – tippen um als offen zu markieren';
-    }
-
-    const actualTime=manualTimes[key];
-    const showActual=actualTime&&manualOverrides[key]===true;
-    const deltaStr=timeDone
-      ?'vor '+Math.abs(dm)+' min'
-      :dm===0?'jetzt':'in '+dm+' min';
-
-    const editOpen=window._editOpen===key;
-    html+=`<button class="${cls}" onclick="handleTliClick(event,${i},${timeDone},${t.getTime()})" style="width:100%;text-align:left;cursor:pointer;">
-      <div class="tldot"></div>
-      <div style="flex:1;min-width:0;">
-        <div class="tlname">${item.label}${manuallySet?'<span style="font-size:10px;opacity:.6;margin-left:4px;">(manuell)</span>':''}</div>
-        <div class="tlsub">STD ${item.offset>=0?'+':''}${item.offset} min</div>
-      </div>
-      <div class="tlr">
-        <div class="tlutc">${showDate?'<span style="font-size:10px;opacity:.6;">'+tds+'&nbsp;</span>':''}${showActual?fmtT(actualTime)+fmtLTs(actualTime):fmtT(t)+fmtLTs(t)}</div>
-        <div class="tldelta">${showActual?'<span style="font-size:10px;opacity:.6;text-decoration:line-through;">Soll: '+fmtT(t)+'z</span>':deltaStr}</div>
-      </div>
-      <div class="tick-indicator">${tickIcon}</div>
-    </button>
-    ${editOpen?`<div class="tli-edit open" onclick="event.stopPropagation()">
-      <span style="font-size:12px;color:var(--text2);flex-shrink:0;">Ist-Zeit UTC:</span>
-      <input class="tli-edit-inp" id="edit-inp-${i}" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" value="${actualTime?fmtT(actualTime).replace('z',''):''}" oninput="fmtETD(this)"/>
-      <button class="tli-edit-save" onclick="saveEditTime(${i},${t.getTime()})">OK</button>
-      <button class="tli-edit-cancel" onclick="closeEdit()">✕</button>
-    </div>`:''}`;
-
-  }
-  const mod=!!etdOvr;
-  const stdKey='std|0|blockoff';
-  const stdDone=manualOverrides[stdKey]===true;
-  const stdLate=stdDone&&new Date()>std;
-  const stdCls='std-line'+(stdDone?(stdLate?' checked':' checked'):new Date()>std?' overdue':'');
-  html+=`<button class="${stdCls}" onclick="toggleStdBlockoff(${std.getTime()})">
-    <div class="stddot"></div>
-    <div style="flex:1;">
-      <div class="tlname" style="font-weight:600;">${mod?'ETD':'STD'} · Block-off</div>
-      <div class="tlsub" style="color:var(--blue);">${fmtDate(std)}</div>
-    </div>
-    <div class="tlr"><div class="tlutc">${fmtT(std)}${fmtLTs(std)}</div></div>
-    <div class="tick-indicator" style="opacity:${stdDone?'1':'.25'};color:${stdDone?'var(--green)':'inherit'}">${stdDone?'✓':'○'}</div>
-  </button>`;
-  tl.innerHTML=html;
-}
-function fmtETD(el){
-  let v=el.value.replace(/[^0-9]/g,'');
-  if(v.length>2)v=v.slice(0,2)+':'+v.slice(2,4);
-  el.value=v;
-}
+// ── ETD ───────────────────────────────────────────────
+function fmtETD(el){var v=el.value.replace(/[^0-9]/g,'');if(v.length>2)v=v.slice(0,2)+':'+v.slice(2,4);el.value=v;}
 function applyETD(){
-  const inp=document.getElementById('etd-inp').value.trim();
-  const hint=document.getElementById('etd-hint');
-  const m=inp.match(/^(\d{1,2}):(\d{2})$/);
-  if(!m){hint.textContent='⚠ Format: HH:MM (z.B. 14:25)';hint.className='etd-hint warn';return;}
-  const hh=parseInt(m[1],10),mm=parseInt(m[2],10);
+  var inp=document.getElementById('etd-inp').value.trim();
+  var hint=document.getElementById('etd-hint');
+  var m=inp.match(/^(\d{1,2}):(\d{2})$/);
+  if(!m){hint.textContent='⚠ Format: HH:MM';hint.className='etd-hint warn';return;}
+  var hh=parseInt(m[1],10),mm=parseInt(m[2],10);
   if(hh>23||mm>59){hint.textContent='⚠ Ungültige Zeit';hint.className='etd-hint warn';return;}
   if(curIdx<0||curIdx>=FLIGHTS.length)return;
-  const orig=FLIGHTS[curIdx].std;
-  const ov=new Date(Date.UTC(orig.getUTCFullYear(),orig.getUTCMonth(),orig.getUTCDate(),hh,mm,0));
+  var orig=FLIGHTS[curIdx].std;
+  var ov=new Date(Date.UTC(orig.getUTCFullYear(),orig.getUTCMonth(),orig.getUTCDate(),hh,mm,0));
   if(ov<addMin(orig,-180))ov.setUTCDate(ov.getUTCDate()+1);
   etdOvr=ov;
-  const badge=document.getElementById('etd-badge');
+  var badge=document.getElementById('etd-badge');
   badge.className='etd-badge on';badge.textContent='ETD '+fmtT(ov);
   hint.textContent='Timeline basiert auf ETD '+fmtT(ov)+' UTC';
   hint.className='etd-hint ok';
-  setStatus('modified','ETD-Override aktiv · '+fmtT(ov)+' UTC');
+  setStatus('modified','ETD-Override · '+fmtT(ov)+' UTC');
   renderCard();renderTL();
 }
 function clearETDUI(){
   document.getElementById('etd-inp').value='';
-  const b=document.getElementById('etd-badge');b.className='etd-badge';b.textContent='';
-  const h=document.getElementById('etd-hint');
-  h.textContent='Neue ETD (UTC) eingeben → Timeline passt sich sofort an';
-  h.className='etd-hint';
+  var b=document.getElementById('etd-badge');b.className='etd-badge';b.textContent='';
+  var h=document.getElementById('etd-hint');h.textContent='Neue ETD (UTC) eingeben → Timeline passt sich sofort an';h.className='etd-hint';
 }
-function resetETD(){
-  etdOvr=null;clearETDUI();
-  if(dataMode==='modified')setStatus('cached','ETD zurückgesetzt');
-  renderCard();renderTL();
+function resetETD(){etdOvr=null;clearETDUI();renderCard();renderTL();}
+
+// ── Navigation ────────────────────────────────────────
+function prevF(){
+  if(curIdx>0){curIdx--;etdOvr=null;manualOverrides={};manualTimes={};flightLog=[];window._editOpen=null;clearETDUI();renderCard();renderTL();renderLog();}
 }
-function prevF(){if(curIdx>0){curIdx--;etdOvr=null;manualOverrides={};manualTimes={};flightLog=[];window._editOpen=null;clearETDUI();renderCard();renderTL();renderLog();}}
-function nextF(){if(curIdx<FLIGHTS.length-1){curIdx++;etdOvr=null;manualOverrides={};manualTimes={};flightLog=[];window._editOpen=null;clearETDUI();renderCard();renderTL();renderLog();}}
+function nextF(){
+  if(curIdx<FLIGHTS.length-1){curIdx++;etdOvr=null;manualOverrides={};manualTimes={};flightLog=[];window._editOpen=null;clearETDUI();renderCard();renderTL();renderLog();}
+}
 
 // ── Boot ──────────────────────────────────────────────
 setInterval(updateClock,1000);
 setInterval(renderTL,30000);
 updateClock();
 
-// ── Service Worker (offline cache) ───────────────────
-if('serviceWorker' in navigator){
-  const swCode=`
-const CACHE='turnaround-v1';
-const ASSETS=['/'];
-self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
-});
-self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
-});
-self.addEventListener('fetch',e=>{
-  e.respondWith(
-    fetch(e.request).then(r=>{
-      if(r&&r.status===200){
-        const clone=r.clone();
-        caches.open(CACHE).then(c=>c.put(e.request,clone));
-      }
-      return r;
-    }).catch(()=>caches.match(e.request).then(r=>r||new Response('Offline',{status:503})))
-  );
-});`;
-  const blob=new Blob([swCode],{type:'application/javascript'});
-  const swUrl=URL.createObjectURL(blob);
-  navigator.serviceWorker.register(swUrl,{scope:'/'}).catch(()=>{});
-}
-
-// ── ICS local cache ───────────────────────────────────
-const LS_ICS_KEY='swiss_ics_cache';
-const LS_ICS_TS='swiss_ics_cache_ts';
-
-function getCachedICS(){
-  try{
-    const data=localStorage.getItem(LS_ICS_KEY);
-    const ts=localStorage.getItem(LS_ICS_TS);
-    return data?{data,ts:ts?new Date(ts):null}:null;
-  }catch(e){return null;}
-}
-function setCachedICS(text){
-  try{
-    localStorage.setItem(LS_ICS_KEY,text);
-    localStorage.setItem(LS_ICS_TS,new Date().toISOString());
-  }catch(e){}
-}
-
-// Patch refreshData to cache successful ICS fetches and use cache offline
-const _origTryLive=tryLive;
-async function tryLiveWithCache(url){
-  try{
-    // Try original live fetch
-    const proxies=[
-      'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
-      'https://corsproxy.io/?'+encodeURIComponent(url),
-      'https://thingproxy.freeboard.io/fetch/'+url,
-    ];
-    for(const p of proxies){
-      try{
-        const ctrl=new AbortController();
-        const t=setTimeout(()=>ctrl.abort(),8000);
-        const r=await fetch(p,{signal:ctrl.signal});
-        clearTimeout(t);
-        if(!r.ok)continue;
-        const text=await r.text();
-        if(!text.includes('BEGIN:VCALENDAR'))continue;
-        const f=parseICS(text);
-        if(f.length===0)continue;
-        FLIGHTS=f;
-        setCachedICS(text); // save for offline use
-        return 'live';
-      }catch(e){}
-    }
-  }catch(e){}
-  // Fall back to local ICS cache
-  const cached=getCachedICS();
-  if(cached&&cached.data){
-    const f=parseICS(cached.data);
-    if(f.length>0){
-      FLIGHTS=f;
-      return 'cached_ics';
-    }
-  }
-  return false;
-}
-
-const saved=getSavedUrl();
-if(saved){
-  activeICSUrl=saved;
+var savedUrl=getSavedUrl();
+if(savedUrl){
+  activeICSUrl=savedUrl;
   hideSetup();
-  // Boot with ICS cache immediately, then try live in background
-  const cached=getCachedICS();
-  if(cached&&cached.data){
-    const f=parseICS(cached.data);
+  var cachedICS=getCachedICS();
+  if(cachedICS&&cachedICS.data){
+    var f=parseICS(cachedICS.data);
     if(f.length>0){
       FLIGHTS=f;
-      const tsStr=cached.ts?cached.ts.toLocaleString('de-CH',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'?';
+      var tsStr=cachedICS.ts?cachedICS.ts.toLocaleString('de-CH',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'?';
       setStatus('cached','Lokaler Cache · Stand '+tsStr);
       curIdx=autoSel(new Date());
       renderCard();renderTL();renderLog();
     }
   } else {
     useDemoData();
-    setStatus('cached','Demo-Daten · Feed wird geladen…');
+    setStatus('cached','Wird geladen…');
     curIdx=autoSel(new Date());
     renderCard();renderTL();renderLog();
   }
-  // Live attempt in background
-  tryLiveWithCache(activeICSUrl).then(result=>{
-    if(result==='live'){
-      setStatus('live','Live · schedule.swiss.com · '+fmtT(new Date())+' UTC');
-      curIdx=autoSel(new Date());
-      renderCard();renderTL();
-    } else if(result==='cached_ics'){
-      const cached=getCachedICS();
-      const tsStr=cached&&cached.ts?cached.ts.toLocaleString('de-CH',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'?';
-      setStatus('cached','⚠ Offline · Lokaler Cache · Stand '+tsStr);
+  tryLive(savedUrl).then(function(live){
+    if(live){
+      setStatus('live','Live · '+fmtT(new Date())+' UTC');
       curIdx=autoSel(new Date());
       renderCard();renderTL();
     } else {
-      setStatus('cached','⚠ Offline · Nur Demo-Daten verfügbar');
+      var c=getCachedICS();
+      if(c&&c.ts){
+        var ts=c.ts.toLocaleString('de-CH',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+        setStatus('cached','⚠ Offline · Cache · Stand '+ts);
+      } else {
+        setStatus('cached','⚠ Offline · Gespeicherte Daten');
+      }
     }
   });
 } else {
