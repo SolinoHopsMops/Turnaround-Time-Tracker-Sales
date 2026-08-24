@@ -581,14 +581,13 @@ function renderCard(){
 }
 function itemKey(item){return item.type+'|'+item.offset+'|'+item.label;}
 
-// Single tap: toggle. If already manually checked → open inline time editor
 function handleTliClick(event,idx,timeDone,scheduledTS){
   const item=window._tlItems&&window._tlItems[idx];
   if(!item)return;
   const key=itemKey(item);
   const alreadyManualDone=manualOverrides[key]===true;
   if(alreadyManualDone){
-    // Second tap on checked item → open time editor
+    // Second tap on manually checked → open time editor to adjust
     window._editOpen=(window._editOpen===key)?null:key;
     renderTL();
     if(window._editOpen){
@@ -599,7 +598,7 @@ function handleTliClick(event,idx,timeDone,scheduledTS){
     }
   } else {
     window._editOpen=null;
-    toggleManualIdx(idx,timeDone,scheduledTS);
+    toggleManual(key,timeDone,item.label,scheduledTS);
   }
 }
 
@@ -651,48 +650,42 @@ function toggleStdBlockoff(scheduledTS){
   renderTL();renderLog();
 }
 
-// Called from onclick — uses index to avoid string-escaping issues in HTML attributes
 function toggleManualIdx(idx,timeDone,scheduledTS){
   const item=window._tlItems&&window._tlItems[idx];
   if(!item)return;
   toggleManual(itemKey(item),timeDone,item.label,scheduledTS);
 }
 
-function toggleManual(key,currentDone,label,scheduledTS){
+function toggleManual(key,timeDone,label,scheduledTS){
   const now=new Date();
   const scheduledTime=new Date(scheduledTS);
-  const prevOverride=manualOverrides[key];
 
-  if(prevOverride===true){
-    // Was manually forced done → undo: remove from log too
+  if(manualOverrides[key]===true){
+    // Already manually checked → uncheck, remove log entry
     delete manualOverrides[key];
+    delete manualTimes[key];
     flightLog=flightLog.filter(e=>e.key!==key);
-  } else if(prevOverride===false){
-    // Was manually forced undone → revert to time-based
+  } else if(manualOverrides[key]===false){
+    // Was manually forced undone → revert to time-based, remove log entry
     delete manualOverrides[key];
+    delete manualTimes[key];
+    flightLog=flightLog.filter(e=>e.key!==key);
+  } else if(timeDone){
+    // Time already past, no override yet → tap forces it open (manual-undone)
+    manualOverrides[key]=false;
     flightLog=flightLog.filter(e=>e.key!==key);
   } else {
-    // No override yet
-    const newDone=!currentDone;
-    manualOverrides[key]=newDone;
-    if(newDone){
-      // Marking as done → record timestamp
-      const diffMin=Math.round((now-scheduledTime)/60000);
-      flightLog=flightLog.filter(e=>e.key!==key); // remove any previous entry
-      flightLog.push({
-        key,
-        label,
-        scheduledTime,
-        actualTime:new Date(now),
-        diffMin, // positive = late, negative = early
-        manualAt:new Date(now),
-      });
-      // Sort log by actualTime
-      flightLog.sort((a,b)=>a.actualTime-b.actualTime);
-    } else {
-      // Marking as not done → remove log entry
-      flightLog=flightLog.filter(e=>e.key!==key);
-    }
+    // Not yet done → mark as done NOW, log the timestamp
+    manualOverrides[key]=true;
+    manualTimes[key]=new Date(now);
+    const diffMin=Math.round((now-scheduledTime)/60000);
+    flightLog=flightLog.filter(e=>e.key!==key);
+    flightLog.push({
+      key, label, scheduledTime,
+      actualTime:new Date(now),
+      diffMin,
+    });
+    flightLog.sort((a,b)=>a.actualTime-b.actualTime);
   }
   renderTL();
   renderLog();
@@ -702,11 +695,11 @@ function renderLog(){
   const el=document.getElementById('log-section');
   if(!el)return;
   if(flightLog.length===0){
-    el.innerHTML='<div class="log-empty">Noch keine Einträge — abhaken startet die Aufzeichnung.</div>';
+    el.innerHTML='<div class="log-empty">Noch keine Einträge — Prozessschritte antippen startet die Aufzeichnung.</div>';
     return;
   }
   const f=curIdx>=0?FLIGHTS[curIdx]:null;
-  const flightId=f?f.summary.split(' ').slice(0,4).join(' '):'';
+  const flightId=f?f.summary:'';
 
   let html='';
   for(const e of flightLog){
@@ -715,22 +708,20 @@ function renderLog(){
     const ontime=e.diffMin===0;
     const cls='log-entry'+(late?' late':early?' early':'');
     const absDiff=Math.abs(e.diffMin);
-    const diffStr=ontime?'pünktlich':late?'+'+absDiff+' min zu spät':absDiff+' min früher';
+    const sign=late?'+':early?'−':'';
+    const diffStr=ontime?'± 0 min pünktlich':sign+absDiff+' min '+(late?'zu spät':'früher');
     const diffCls=late?'late':early?'early':'ontime';
     html+=`<div class="${cls}">
       <div class="log-dot"></div>
       <div style="flex:1;min-width:0;">
         <div class="log-name">${e.label}</div>
         <div class="log-meta">
-          Soll: ${fmtT(e.scheduledTime)} UTC &nbsp;·&nbsp;
-          Ist: ${fmtT(e.actualTime)} UTC ${fmtLTs(e.actualTime)}
+          Soll&nbsp;<strong>${fmtT(e.scheduledTime)}</strong>&nbsp;→&nbsp;Ist&nbsp;<strong>${fmtT(e.actualTime)}</strong>${fmtLTs(e.actualTime)}
           &nbsp;<span class="log-delta ${diffCls}">${diffStr}</span>
         </div>
       </div>
     </div>`;
   }
-
-  // Copy button for report
   html+=`<button class="log-copy-btn" style="margin-top:8px;width:100%;padding:8px;" onclick="copyLog()">📋 Report kopieren</button>`;
   el.innerHTML=html;
 }
@@ -832,6 +823,12 @@ function renderTL(){
       tickTitle='Zeitlich erledigt – tippen um als offen zu markieren';
     }
 
+    const actualTime=manualTimes[key];
+    const showActual=actualTime&&manualOverrides[key]===true;
+    const deltaStr=timeDone
+      ?'vor '+Math.abs(dm)+' min'
+      :dm===0?'jetzt':'in '+dm+' min';
+
     const editOpen=window._editOpen===key;
     html+=`<button class="${cls}" onclick="handleTliClick(event,${i},${timeDone},${t.getTime()})" style="width:100%;text-align:left;cursor:pointer;">
       <div class="tldot"></div>
@@ -840,14 +837,14 @@ function renderTL(){
         <div class="tlsub">STD ${item.offset>=0?'+':''}${item.offset} min</div>
       </div>
       <div class="tlr">
-        <div class="tlutc">${showDate?'<span style="font-size:10px;opacity:.6;">'+tds+'&nbsp;</span>':''}${fmtT(t)}${fmtLTs(t)}</div>
-        <div class="tldelta">${deltaStr}</div>
+        <div class="tlutc">${showDate?'<span style="font-size:10px;opacity:.6;">'+tds+'&nbsp;</span>':''}${showActual?fmtT(actualTime)+fmtLTs(actualTime):fmtT(t)+fmtLTs(t)}</div>
+        <div class="tldelta">${showActual?'<span style="font-size:10px;opacity:.6;text-decoration:line-through;">Soll: '+fmtT(t)+'z</span>':deltaStr}</div>
       </div>
       <div class="tick-indicator">${tickIcon}</div>
     </button>
     ${editOpen?`<div class="tli-edit open" onclick="event.stopPropagation()">
       <span style="font-size:12px;color:var(--text2);flex-shrink:0;">Ist-Zeit UTC:</span>
-      <input class="tli-edit-inp" id="edit-inp-${i}" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" value="${manualTimes[key]?fmtT(manualTimes[key]).replace('z',''):''}" oninput="fmtETD(this)"/>
+      <input class="tli-edit-inp" id="edit-inp-${i}" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" value="${actualTime?fmtT(actualTime).replace('z',''):''}" oninput="fmtETD(this)"/>
       <button class="tli-edit-save" onclick="saveEditTime(${i},${t.getTime()})">OK</button>
       <button class="tli-edit-cancel" onclick="closeEdit()">✕</button>
     </div>`:''}`;
